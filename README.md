@@ -217,7 +217,7 @@ Every animated component respects `prefers-reduced-motion`. From the [motion doc
 
 ## Licence
 
-The free components are MIT: see [LICENSE](LICENSE). Eased Pro is a separate paid tier, at [eased.dev](https://eased.dev/?ref=github#pricing). Pro source isn't in this repository.
+The free components are MIT: see [LICENSE](LICENSE). Eased Pro is a separate paid tier: see [eased.dev/pricing](https://eased.dev/pricing?ref=github). Pro source isn't in this repository.
 
 ## What's here
 
