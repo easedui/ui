@@ -16,6 +16,8 @@ claude mcp add --transport http eased https://eased.dev/api/mcp
 
 Ask Claude Code to find the free Eased UI Button and show its install command. The direct command is `npx shadcn add https://eased.dev/r/button.json`. Check that the server hostname is `eased.dev` before supplying any token. Free items need none.
 
+With the default shadcn aliases, import the installed Button with `import { Button } from "@/components/eased/button/button"`. See the [installation guide](https://eased.dev/docs/installation?ref=context7) for a working page.
+
 ### Cursor
 
 ```json .cursor/mcp.json
