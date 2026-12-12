@@ -2,7 +2,7 @@
 
 # Select
 
-> An animated select for React and shadcn, opening with the chosen option over its trigger.
+> Select dropdown for React and shadcn that opens with the chosen option over its trigger, like a macOS pop-up button.
 
 - Docs and live demo: https://eased.dev/components/select?ref=context7
 - Source: [src/registry/eased/select/](../../src/registry/eased/select/)

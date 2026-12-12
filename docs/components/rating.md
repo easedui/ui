@@ -2,7 +2,7 @@
 
 # Rating
 
-> An animated star rating for React and shadcn, with hover preview, half steps and a read-only mode.
+> Star rating for React and shadcn on Base UI RadioGroup, with hover preview, half stars and a read-only mode for any fraction.
 
 - Docs and live demo: https://eased.dev/components/rating?ref=context7
 - Source: [src/registry/eased/rating/](../../src/registry/eased/rating/)
@@ -33,6 +33,7 @@ A star rating with a hover preview, optional half steps and a read-only display 
 
 ## When not to use
 
+- Yes/no or thumbs feedback: use a [Like Button](https://eased.dev/components/like-button?ref=context7) or two buttons.
 - Precise scores (1–10, NPS): use a [Segmented](https://eased.dev/components/segmented?ref=context7) control or a [Slider](https://eased.dev/components/slider?ref=context7).
 - Picking one of several named options: use a [Radio Group](https://eased.dev/components/radio-group?ref=context7).
 
@@ -134,5 +135,6 @@ Don't build a row of star buttons yourself or add your own hover state, pop or l
 
 ## Related
 
+- [Like Button](https://eased.dev/components/like-button?ref=context7): a single yes for media and posts.
 - [Radio Group](https://eased.dev/components/radio-group?ref=context7): named single choices.
 - [Slider](https://eased.dev/components/slider?ref=context7): precise numeric scores.

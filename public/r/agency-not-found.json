@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agency-not-found",
+  "title": "Agency: Not found",
+  "description": "The template's 404: the code beside the studio's mark with its tile missing, a line and the pages people usually want.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://eased.dev/r/eased-tokens.json",
+    "https://eased.dev/r/eased-motion.json",
+    "https://eased.dev/r/agency-core.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/eased/templates/agency/not-found.tsx",
+      "content": "\"use client\";\n\nimport { notFound } from \"./content\";\nimport { ArrowLink, COLUMN, Reveal, Tiles } from \"./kit\";\n\n/**\n * The template's not-found page: the code set large beside the studio's tile mark with its\n * vermilion tile missing, a line on what happened and the pages people usually want.\n */\nexport function NotFound() {\n  return (\n    <section aria-labelledby=\"not-found-title\" className={`${COLUMN} pt-section-sm pb-group`}>\n      <Reveal className=\"flex flex-col gap-pad-lg border-t border-line-subtle pt-pad-lg\">\n        <p aria-hidden className=\"flex items-center gap-pad-base font-display text-display-6xl font-medium tracking-display text-text-muted tabular-nums\">\n          <Tiles className=\"size-10 text-text-muted [--tessera-tile:transparent]\" />\n          {notFound.code}\n        </p>\n        <div className=\"flex max-w-2xl flex-col gap-pad-base\">\n          <h1 id=\"not-found-title\" className=\"font-display text-display-4xl font-medium tracking-display text-balance text-text sm:text-display-5xl\">\n            {notFound.title}\n          </h1>\n          <p className=\"text-ui-md text-pretty text-text-secondary sm:text-ui-lg\">{notFound.body}</p>\n        </div>\n        <ul className=\"flex flex-wrap gap-x-pad-lg gap-y-in\">\n          {notFound.links.map((link) => (\n            <li key={link.href}>\n              <ArrowLink href={link.href}>{link.label}</ArrowLink>\n            </li>\n          ))}\n        </ul>\n      </Reveal>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/eased/templates/agency/not-found.tsx"
+    }
+  ],
+  "meta": {
+    "template": "agency",
+    "kind": "template-section",
+    "industries": [
+      "media"
+    ]
+  },
+  "type": "registry:block"
+}

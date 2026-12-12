@@ -2,7 +2,7 @@
 
 # Combobox
 
-> An animated combobox for React and shadcn, with filtering, a clear button and multi-select chips.
+> Searchable select (combobox) for React and shadcn, with filtering, a clear button and multi-select chips, on Base UI.
 
 - Docs and live demo: https://eased.dev/components/combobox?ref=context7
 - Source: [src/registry/eased/combobox/](../../src/registry/eased/combobox/)

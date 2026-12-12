@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nonprofit-legal",
+  "title": "Nonprofit: Legal",
+  "description": "Privacy and terms on the shared legal page, with the contents beside the text.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://eased.dev/r/eased-tokens.json",
+    "https://eased.dev/r/eased-motion.json",
+    "https://eased.dev/r/nonprofit-core.json",
+    "https://eased.dev/r/template-core.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/eased/templates/nonprofit/legal.tsx",
+      "content": "import { LegalPage } from \"../_shared/legal\";\nimport { legalLabels, legalNote, privacy, terms } from \"./content-legal\";\nimport { COLUMN } from \"./kit\";\n\n/** Privacy and terms: the shared legal page, its contents beside the text from lg. */\nexport function Legal({ doc }: { doc: \"privacy\" | \"terms\" }) {\n  return (\n    <LegalPage\n      doc={doc === \"privacy\" ? privacy : terms}\n      labels={legalLabels}\n      locale=\"en-GB\"\n      note={\n        <p role=\"note\" className=\"rounded-control border border-line-subtle bg-surface-sunken px-pad-sm py-in text-ui-sm text-text-secondary\">\n          {legalNote}\n        </p>\n      }\n      className={`${COLUMN} pt-pad-xl pb-section`}\n      titleClassName=\"font-display text-[clamp(2.75rem,7vw,5rem)] leading-[1] font-semibold tracking-[-0.04em]\"\n      contentsClassName=\"lg:top-[calc(var(--nf-header)+1.5rem)] max-lg:[&_a]:inline-flex max-lg:[&_a]:min-h-11 max-lg:[&_a]:items-center\"\n    />\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/eased/templates/nonprofit/legal.tsx"
+    }
+  ],
+  "meta": {
+    "template": "nonprofit",
+    "kind": "template-section",
+    "industries": [
+      "health"
+    ]
+  },
+  "type": "registry:block"
+}

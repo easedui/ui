@@ -96,7 +96,7 @@ export const panelSurface = `${floatingSurface} rounded-panel [--radius-outer:va
  * grid, icon · label · trailing, that every row subgrids into, so labels share one x and
  * shortcuts, checks and chevrons share one column whether or not a row has them (R101–R103).
  */
-export const menuSurface = `${panelSurface} grid grid-cols-[auto_minmax(0,1fr)_auto] content-start min-w-48 max-w-(--available-width) max-h-(--available-height) overflow-y-auto overscroll-contain p-1 scroll-py-1 [--pad:4px]`;
+export const menuSurface = `${panelSurface} isolate grid grid-cols-[auto_minmax(0,1fr)_auto] content-start min-w-48 max-w-(--available-width) max-h-(--available-height) overflow-y-auto overscroll-contain p-1 scroll-py-1 [--pad:4px]`;
 
 /** Dialogs and the palette: raised, `border-line`, `shadow-overlay`, 24px corners, 24px padding var. */
 export const modalSurface =
@@ -130,8 +130,10 @@ export type ItemClassOptions = {
   glide?: boolean;
 };
 
+// Not isolated: the gliding highlight sits at -z-1 in the surface's stacking context (the surface isolates),
+// so it passes behind every row's text instead of painting over the rows before it.
 const ROW =
-  "relative isolate col-span-full grid grid-cols-subgrid items-center min-h-8 pointer-coarse:min-h-10 px-2 py-1.5 radius-nested text-ui-sm text-text outline-none select-none cursor-default scroll-my-1 [transition:color_var(--eased-duration-fast)_var(--eased-ease-standard)] data-disabled:text-text-disabled data-disabled:cursor-not-allowed data-popup-open:bg-surface-hover";
+  "relative col-span-full grid grid-cols-subgrid items-center min-h-8 pointer-coarse:min-h-10 px-2 py-1.5 radius-nested text-ui-sm text-text outline-none select-none cursor-default scroll-my-1 [transition:color_var(--eased-duration-fast)_var(--eased-ease-standard)] data-disabled:text-text-disabled data-disabled:cursor-not-allowed data-popup-open:bg-surface-hover";
 
 /** Classes for any Base UI row: Menu, Select, Combobox and Autocomplete items, checkbox and radio items, submenu triggers. */
 export function itemClass({ tone = "default", glide = false }: ItemClassOptions = {}) {

@@ -2,7 +2,7 @@
 
 # Undo Pill
 
-> An animated undo pill for React and shadcn, with a countdown ring that commits the action only when it runs out.
+> Undo toast for React and shadcn: a pill with a draining countdown ring that commits the destructive action only when it runs out.
 
 - Docs and live demo: https://eased.dev/components/undo-pill?ref=context7
 - Source: [src/registry/eased/undo-pill/](../../src/registry/eased/undo-pill/)

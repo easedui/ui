@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "progressive-blur",
   "title": "Progressive Blur",
-  "description": "A progressive blur for React and shadcn, fading content toward an edge under headers, bottom bars and composers.",
+  "description": "Progressive blur for React and shadcn: a backdrop blur that ramps up to 20px toward an edge, under sticky headers, bottom bars and composers.",
   "dependencies": [
     "motion"
   ],

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nonprofit-not-found",
+  "title": "Nonprofit: Not found",
+  "description": "An empty jar on its side and the pages people look for.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://eased.dev/r/eased-tokens.json",
+    "https://eased.dev/r/eased-motion.json",
+    "https://eased.dev/r/nonprofit-core.json",
+    "https://eased.dev/r/template-core.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/eased/templates/nonprofit/not-found.tsx",
+      "content": "import { BaseLink } from \"../_shared/base\";\nimport { NotFoundPage } from \"../_shared/not-found\";\nimport { EmptyJar } from \"./art\";\nimport { notFound } from \"./content\";\nimport { COLUMN, LINK } from \"./kit\";\n\n/** The 404: an empty jar on its side, and the pages people look for. */\nexport function NotFound() {\n  return (\n    <NotFoundPage\n      art={<EmptyJar className=\"w-full max-w-md\" />}\n      title={notFound.title}\n      body={notFound.body}\n      linksLabel={notFound.linksLabel}\n      links={\n        <ul className=\"flex flex-wrap gap-x-pad-lg gap-y-in\">\n          {notFound.links.map((l) => (\n            <li key={l.href}>\n              <BaseLink href={l.href} className={`inline-flex min-h-11 items-center text-ui-md ${LINK}`}>\n                {l.label}\n              </BaseLink>\n            </li>\n          ))}\n        </ul>\n      }\n      className={`${COLUMN} gap-pad-lg pt-group pb-section lg:grid-cols-2 lg:items-center lg:gap-group-lg`}\n      titleClassName=\"font-display text-[clamp(2.75rem,6vw,4.5rem)] leading-[1] font-semibold tracking-[-0.04em] text-balance\"\n    />\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/eased/templates/nonprofit/not-found.tsx"
+    }
+  ],
+  "meta": {
+    "template": "nonprofit",
+    "kind": "template-section",
+    "industries": [
+      "health"
+    ]
+  },
+  "type": "registry:block"
+}

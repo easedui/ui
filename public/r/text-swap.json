@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "text-swap",
   "title": "Text Swap",
-  "description": "An animated text swap for React and shadcn, for changing a label or value without its neighbours jumping.",
+  "description": "Animated text change for React and shadcn: a label or value swaps with a lift and blur while the width springs to fit.",
   "registryDependencies": [
     "https://eased.dev/r/eased-tokens.json",
     "https://eased.dev/r/eased-text-swap.json"

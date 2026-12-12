@@ -92,7 +92,7 @@ const TRIGGER_INSET: Record<ControlSize, string> = { sm: "-mx-2.5 px-2.5", md: "
  */
 const POPUP = `${panelSurface} relative flex flex-col overflow-hidden min-w-(--anchor-width) max-w-(--available-width) max-h-(--available-height) data-[side=none]:min-w-[calc(var(--anchor-width)+1.75rem)]`;
 const LIST =
-  "grid min-h-0 flex-1 grid-cols-[auto_minmax(0,1fr)_auto] content-start overflow-y-auto overscroll-contain p-1 scroll-py-6 outline-none [--pad:4px]";
+  "isolate grid min-h-0 flex-1 grid-cols-[auto_minmax(0,1fr)_auto] content-start overflow-y-auto overscroll-contain p-1 scroll-py-6 outline-none [--pad:4px]";
 const ARROW =
   "absolute inset-x-0 z-10 flex h-6 cursor-default items-center justify-center text-text-muted from-surface-raised from-30% to-transparent transition-opacity duration-(--eased-duration-fast) ease-standard data-starting-style:opacity-0 data-ending-style:opacity-0 reduced:transition-none before:absolute before:inset-x-0 before:h-full";
 

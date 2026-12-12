@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "image-compare",
   "title": "Image Compare",
-  "description": "An animated image compare slider for React and shadcn, with a divider you drag or move by keyboard.",
+  "description": "Before and after image comparison slider for React and shadcn: drag the divider, flick it to 0, 50 or 100, or move it by keyboard.",
   "dependencies": [
     "motion"
   ],

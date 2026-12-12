@@ -2,7 +2,7 @@
 
 # Tabs
 
-> Animated tabs for React and shadcn, with an underline or pill indicator.
+> Animated tabs for React and shadcn: an underline or pill indicator glides to the active tab and panels cross-fade.
 
 - Docs and live demo: https://eased.dev/components/tabs?ref=context7
 - Source: [src/registry/eased/tabs/](../../src/registry/eased/tabs/)

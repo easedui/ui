@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "Eased UI",
-  "description": "Eased is a library of motion-first React components for shadcn, installed with the shadcn CLI. Built on React 19, Tailwind CSS v4, Base UI and Motion. Free components are MIT.",
+  "description": "Eased UI (eased.dev) is a library of animated React components for shadcn, installed with the shadcn CLI. Built on React 19, Tailwind CSS v4, Base UI and Motion. Free components are MIT.",
   "folders": [
     "docs"
   ],

@@ -2,7 +2,7 @@
 
 # Button
 
-> An animated button for React and shadcn, with a loading state that keeps its width.
+> Animated button for React and shadcn: labels swap while the width springs, and the loading spinner keeps its width.
 
 - Docs and live demo: https://eased.dev/components/button?ref=context7
 - Source: [src/registry/eased/button/](../../src/registry/eased/button/)

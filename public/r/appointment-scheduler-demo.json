@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "appointment-scheduler-demo",
+  "title": "Appointment Scheduler demo",
+  "description": "Booking a 20-minute follow-up at Willow Health across three clinicians and the next five weekdays.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://eased.dev/r/appointment-scheduler.json",
+    "https://eased.dev/r/eased-fixtures.json",
+    "https://eased.dev/r/eased-demo-frame.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/eased/appointment-scheduler/appointment-scheduler-demo.tsx",
+      "content": "\"use client\";\n\nimport { clinicHours, providerBusy, providers, visitTypes } from \"../_primitives/fixtures/health\";\nimport { daysFromNow } from \"../_primitives/fixtures/shared\";\nimport { DemoFrame } from \"../lib/demo-frame\";\nimport { AppointmentScheduler } from \"./appointment-scheduler\";\n\nconst BOOKABLE = providers.filter((p) => p.id in providerBusy);\n/** Mon 19 – Fri 23 Oct at midnight, clinic time. */\nconst DAYS = [1, 2, 3, 4, 5].map((d) => daysFromNow(d, 0, 0));\n\n/** Booking Elena's lipid follow-up at Willow Health: pick a clinician, a day and a time. */\nexport function AppointmentSchedulerDemo() {\n  return (\n    <DemoFrame>\n      <AppointmentScheduler\n        className=\"flex-1\"\n        title=\"Book a visit\"\n        providers={BOOKABLE}\n        busy={providerBusy}\n        days={DAYS}\n        hours={clinicHours}\n        visit={visitTypes[0]}\n        onBook={() => new Promise((r) => setTimeout(r, 700))}\n      />\n    </DemoFrame>\n  );\n}\n",
+      "type": "registry:example",
+      "target": "@components/eased/appointment-scheduler/appointment-scheduler-demo.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

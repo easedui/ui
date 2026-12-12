@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "waitlist-questions",
+  "title": "Waitlist: Questions",
+  "description": "The questions answered in the open: the heading with a contact address beside it, then two columns of ruled answers.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://eased.dev/r/eased-tokens.json",
+    "https://eased.dev/r/eased-motion.json",
+    "https://eased.dev/r/waitlist-core.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/eased/templates/waitlist/questions.tsx",
+      "content": "import { faq } from \"./content\";\nimport { COLUMN, LABEL, Reveal, TITLE } from \"./kit\";\n\n/**\n * The questions, answered in the open: the heading with where else to ask beside it, then two\n * columns of ruled answers from md, read down the first and then the second. Short enough to\n * leave open, so nothing hides behind a toggle.\n */\nexport function Questions() {\n  const half = Math.ceil(faq.items.length / 2);\n  const columns = [faq.items.slice(0, half), faq.items.slice(half)];\n  return (\n    <section aria-labelledby=\"faq-title\" className=\"border-t border-line-subtle\">\n      <div className={`${COLUMN} flex flex-col gap-pad-xl py-section-sm sm:gap-group`}>\n        <Reveal className=\"flex flex-col gap-pad-base sm:flex-row sm:items-end sm:justify-between\">\n          <div className=\"flex flex-col gap-pad-sm\">\n            <p className={LABEL}>{faq.label}</p>\n            <h2 id=\"faq-title\" className={TITLE}>\n              {faq.title}\n            </h2>\n          </div>\n          <p className=\"text-ui-md text-text-secondary\">\n            {faq.more.lead}{\" \"}\n            <a href={faq.more.href} className=\"focus-ring inline-flex min-h-11 items-center rounded-control-xs font-medium text-text underline underline-offset-4 sm:min-h-0\">\n              {faq.more.label}\n            </a>\n          </p>\n        </Reveal>\n        <div className=\"grid gap-x-group-lg md:grid-cols-2\">\n          {columns.map((items, c) => (\n            <Reveal key={c} index={c + 1} className=\"min-w-0\">\n              <dl className=\"flex flex-col\">\n                {items.map((item) => (\n                  <div key={item.question} className=\"flex flex-col gap-1.5 border-t border-line py-pad-md\">\n                    <dt className=\"text-ui-lg font-medium text-text\">{item.question}</dt>\n                    <dd className=\"max-w-xl text-ui-md text-pretty text-text-secondary\">{item.answer}</dd>\n                  </div>\n                ))}\n              </dl>\n            </Reveal>\n          ))}\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/eased/templates/waitlist/questions.tsx"
+    }
+  ],
+  "meta": {
+    "template": "waitlist",
+    "kind": "template-section",
+    "industries": [
+      "saas"
+    ]
+  },
+  "type": "registry:block"
+}

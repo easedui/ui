@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nonprofit-stories",
+  "title": "Nonprofit: Stories",
+  "description": "A centred heading, one note that the stories are samples, and three equal cards of quotes from invented people drawn as figures.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://eased.dev/r/eased-tokens.json",
+    "https://eased.dev/r/eased-motion.json",
+    "https://eased.dev/r/nonprofit-core.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/eased/templates/nonprofit/stories.tsx",
+      "content": "import { stories } from \"./content\";\nimport { Figure } from \"./drawings\";\nimport { COLUMN, LABEL, NOTE, Reveal, SECTION } from \"./kit\";\n\n/**\n * Stories, in the words of the people in them: a centred heading and line, one quiet note that\n * they are invented samples, then three equal cards, each with the quote set large at the top and\n * the person, drawn as a figure, at the foot.\n */\nexport function Stories() {\n  return (\n    <section aria-labelledby=\"stories-title\" className={`${COLUMN} ${SECTION} flex flex-col gap-group`}>\n      <Reveal className=\"mx-auto flex max-w-2xl flex-col items-center gap-pad-sm text-center\">\n        <p className={LABEL}>{stories.label}</p>\n        <h2 id=\"stories-title\" className=\"font-display text-[clamp(2.75rem,6vw,5rem)] leading-[1] font-semibold tracking-[-0.04em] text-balance text-text\">\n          {stories.title}\n        </h2>\n        <p className=\"text-ui-md text-pretty text-text-secondary sm:text-ui-lg\">{stories.body}</p>\n        <p className={NOTE}>{stories.sample}</p>\n      </Reveal>\n      <ul className=\"grid gap-tiles-lg md:grid-cols-3\">\n        {stories.items.map((s, i) => (\n          <li key={s.id}>\n            <Reveal index={i} className=\"h-full\">\n              <figure className=\"flex h-full min-h-80 flex-col gap-pad-md rounded-surface border border-line-subtle bg-surface p-pad-md shadow-resting sm:p-pad-lg\">\n                <blockquote className=\"text-display-xl font-semibold tracking-display text-pretty text-text\">\n                  <p>“{s.quote}”</p>\n                </blockquote>\n                <figcaption className=\"mt-auto flex items-center gap-in\">\n                  <Figure index={i} className=\"size-12 shrink-0\" />\n                  <span className=\"flex flex-col\">\n                    <span className=\"text-ui-md font-medium text-text\">{s.name}</span>\n                    <span className=\"text-ui-sm text-text-secondary\">{s.role}</span>\n                  </span>\n                </figcaption>\n              </figure>\n            </Reveal>\n          </li>\n        ))}\n      </ul>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/eased/templates/nonprofit/stories.tsx"
+    }
+  ],
+  "meta": {
+    "template": "nonprofit",
+    "kind": "template-section",
+    "industries": [
+      "health"
+    ]
+  },
+  "type": "registry:block"
+}

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "card",
   "title": "Card",
-  "description": "A card for React and shadcn, with shadcn's parts and an optional link that makes the whole card clickable.",
+  "description": "Card component for React and shadcn with shadcn's parts and slots, plus a CardLink that makes the whole card one clickable link.",
   "dependencies": [
     "@base-ui/react",
     "motion"

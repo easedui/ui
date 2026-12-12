@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "alert",
   "title": "Alert",
-  "description": "An animated alert for React and shadcn, for context, success, warning and error messages.",
+  "description": "Inline alert for React and shadcn for info, success, warning and error messages, with optional actions and a dismiss button.",
   "dependencies": [
     "motion"
   ],

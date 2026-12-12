@@ -110,7 +110,8 @@ export function MacHudDemo() {
               </MediaKey>
             </KeyGroup>
             <KeyGroup label="Volume">
-              <Button variant="secondary" size="icon-sm" hitArea={false} className={TOUCH_TARGET} aria-label="Mute" onClick={mute}>
+              {/* On the narrowest frames (a phone) Mute gives way so the keys stay inside the bar's padding; M still mutes. */}
+              <Button variant="secondary" size="icon-sm" hitArea={false} className={`${TOUCH_TARGET} @max-[22rem]:hidden`} aria-label="Mute" onClick={mute}>
                 <MacHudIcon kind="volume" value={0} muted className="size-4" />
               </Button>
               <MediaKey label="Volume down" hold={hold} onPress={key("volume", -1)}>

@@ -175,6 +175,11 @@ export function Composer({
   const retryAttachment = controlled ? onRetryAttachment : own.retry;
 
   const busy = isBusy(status);
+  // The row keeps its last chips while it folds (removing the last one, or sending), so Auto Height
+  // closes from the row's full height instead of from an empty list popLayout has already collapsed.
+  const [folding, setFolding] = useState(attachments);
+  if (attachments.length > 0 && folding !== attachments) setFolding(attachments);
+  const listed = attachments.length > 0 ? attachments : folding;
   const uploading = attachments.some((a) => a.status === "uploading");
   const sendable = attachments.some((a) => (a.status ?? "done") === "done");
   const canSend = !disabled && !busy && !uploading && (value.trim().length > 0 || sendable);
@@ -281,9 +286,9 @@ export function Composer({
       >
         {header}
         {allowAttachments && (
-          <AutoHeight open={attachments.length > 0}>
+          <AutoHeight open={attachments.length > 0} onOpenChangeComplete={(open) => !open && setFolding([])}>
             {/* Chips share the text line (18px in), with room above for their remove buttons. */}
-            <AttachmentList attachments={attachments} onRemove={removeAttachment} onRetry={retryAttachment} className="px-2.5 pt-2.5 pb-1" />
+            <AttachmentList attachments={listed} onRemove={removeAttachment} onRetry={retryAttachment} className="px-2.5 pt-2.5 pb-1" />
           </AutoHeight>
         )}
 

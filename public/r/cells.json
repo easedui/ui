@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "cells",
   "title": "Cells kit",
-  "description": "An animated set of table cells for React and shadcn, for names, statuses, numbers, progress, times and IDs.",
+  "description": "Table cells for React and shadcn: avatars with names, status badges, rolling numbers with coloured deltas, progress meters, times and IDs.",
   "dependencies": [
     "motion"
   ],

@@ -2,7 +2,7 @@
 
 # Dropdown Menu
 
-> An animated dropdown menu for React and shadcn, with checkbox and radio rows, shortcuts and submenus.
+> Dropdown menu for React and shadcn: one highlight glides between rows, and a chosen row blinks before the menu closes, as on macOS.
 
 - Docs and live demo: https://eased.dev/components/dropdown-menu?ref=context7
 - Source: [src/registry/eased/dropdown-menu/](../../src/registry/eased/dropdown-menu/)

@@ -2,7 +2,7 @@
 
 # Card
 
-> A card for React and shadcn, with shadcn's parts and an optional link that makes the whole card clickable.
+> Card component for React and shadcn with shadcn's parts and slots, plus a CardLink that makes the whole card one clickable link.
 
 - Docs and live demo: https://eased.dev/components/card?ref=context7
 - Source: [src/registry/eased/card/](../../src/registry/eased/card/)
@@ -35,6 +35,7 @@ A surface that groups one subject, with shadcn's parts and `data-slot`s so it sw
 ## When not to use
 
 - A message about what happened, tinted by tone: use an [Alert](https://eased.dev/components/alert?ref=context7).
+- Sections of a settings page: separate them with a [Separator](https://eased.dev/components/separator?ref=context7), not a card each (rule 97).
 - Rows that repeat, such as files or people: use a [Table](https://eased.dev/components/table?ref=context7) or a list, not a card per row.
 
 ## Usage

@@ -2,7 +2,7 @@
 
 # Pagination
 
-> Animated pagination for React and shadcn, with a width that never changes as you page.
+> Animated pagination for React and shadcn: the selected page chip glides on a spring, and the width never changes as you page.
 
 - Docs and live demo: https://eased.dev/components/pagination?ref=context7
 - Source: [src/registry/eased/pagination/](../../src/registry/eased/pagination/)

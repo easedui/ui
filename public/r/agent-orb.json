@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "agent-orb",
   "title": "Agent Orb",
-  "description": "An animated agent orb for React and shadcn, showing whether an assistant is idle, listening, thinking or speaking.",
+  "description": "AI agent orb for React and shadcn showing idle, listening, thinking or speaking, with a swirl that speeds up with the token rate.",
   "dependencies": [
     "motion"
   ],

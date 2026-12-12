@@ -2,7 +2,7 @@
 
 # Date Picker
 
-> An animated date picker for React and shadcn, with a calendar popover, typed dates and ranges.
+> Date picker for React and shadcn with a calendar popover and ranges, reading typed dates such as 24 Oct or tomorrow in the field's locale.
 
 - Docs and live demo: https://eased.dev/components/date-picker?ref=context7
 - Source: [src/registry/eased/date-picker/](../../src/registry/eased/date-picker/)

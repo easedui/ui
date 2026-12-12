@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "file-upload",
   "title": "File Upload",
-  "description": "An animated file upload for React and shadcn, with a dropzone, per-file progress and inline reasons for refused files.",
+  "description": "Drag and drop file upload for React and shadcn: the dropzone wakes when files cross the page, with per-file progress and retry.",
   "dependencies": [
     "motion"
   ],

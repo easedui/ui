@@ -2,7 +2,7 @@
 
 # Segmented
 
-> An animated segmented control for React and shadcn, for picking one option from a few.
+> Segmented control for React and shadcn: a thumb glides to the chosen option, with radio semantics that submit with a form.
 
 - Docs and live demo: https://eased.dev/components/segmented?ref=context7
 - Source: [src/registry/eased/segmented/](../../src/registry/eased/segmented/)

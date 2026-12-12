@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "carousel",
   "title": "Carousel",
-  "description": "An animated carousel for React and shadcn, with scroll snapping, mouse drag and arrow keys.",
+  "description": "Carousel for React and shadcn on native scroll snapping, with mouse drag, arrow keys and a dot that stretches between pages.",
   "dependencies": [
     "motion"
   ],

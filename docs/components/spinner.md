@@ -2,7 +2,7 @@
 
 # Spinner
 
-> An animated spinner for React and shadcn, that pauses off-screen and announces itself to screen readers.
+> Loading spinner for React and shadcn: a CSS arc that keeps turning while the main thread is busy and announces itself to screen readers.
 
 - Docs and live demo: https://eased.dev/components/spinner?ref=context7
 - Source: [src/registry/eased/spinner/](../../src/registry/eased/spinner/)
@@ -23,21 +23,82 @@ npx shadcn add https://eased.dev/r/spinner.json
 
 Import paths below assume the default `@/components` alias in `components.json`.
 
-A quarter arc turning on a faint ring: the eased.dev status-badge mark.
+A quarter arc turning on a faint ring, the eased.dev status-badge mark, that announces itself to screen readers unless visible text already does.
 
-```tsx
+## When to use
+
+- A short wait with nothing to measure: saving, signing in, fetching search results.
+- Inside a button or beside a label while an action runs.
+- A small area that is refreshing, where a skeleton would be too much.
+
+## When not to use
+
+- A task with measurable progress, or one that takes more than a few seconds: use [Progress](https://eased.dev/components/progress?ref=context7).
+- Content loading into a known layout: use a [Skeleton](https://eased.dev/components/skeleton?ref=context7).
+- A pending button: [Button](https://eased.dev/components/button?ref=context7) already renders this spinner while it is loading.
+
+## Usage
+
+```tsx saving.tsx
 import { Spinner } from "@/components/eased/spinner/spinner";
 
-<Spinner />                                  {/* role="status", "Loading" */}
-<button><Spinner size="sm" label={false} className="text-current" /> Saving…</button>
+export function Saving() {
+  return (
+    <p className="flex items-center gap-2 text-ui-sm text-text-muted">
+      <Spinner size="sm" label={false} className="text-current" />
+      Saving changes…
+    </p>
+  );
+}
 ```
 
-## Props
+## Examples
 
-| Prop | Type | Default | |
+### On its own
+
+With no visible text, the default label is announced.
+
+```tsx
+<Spinner label="Loading messages" />
+```
+
+### Larger or custom sizes
+
+`lg` sits beside 16px text; a number sets any diameter in px, and the ring's weight scales with it.
+
+```tsx
+<Spinner size="lg" />
+<Spinner size={32} className="text-brand" />
+```
+
+## API reference
+
+### Spinner
+
+| Prop | Type | Default | Description |
 |---|---|---|---|
-| `size` | `"sm" \| "md" \| "lg" \| number` | `"md"` | `sm` 14px beside 12px text, `md` 16px beside 13–14px, `lg` 20px beside 16px, or any diameter in px (the one numeric `size` in Eased). The ring scales with it. |
-| `label` | `string \| false` | `"Loading"` | Announced name; `false` when visible text already says it. |
-| `className` | `string` | `text-text-muted` | Colour comes from `currentColor`. |
+| `size` | `"sm" \| "md" \| "lg" \| number` | `"md"` | `sm` 14px beside 12px text, `md` 16px beside 13–14px, `lg` 20px beside 16px, or any diameter in px. |
+| `label` | `string \| false` | `"Loading"` | The announced name. `false` when visible text beside it already says what is happening. |
+| `className` | `string` | `"text-text-muted"` | The colour comes from `currentColor`; set a text colour class here. |
 
-**Motion signature:** one linear turn every 900ms on the compositor, so it keeps spinning while the main thread is busy; it pauses while off-screen, and under reduced motion the arc freezes in place. Button and Search Field render this same spinner.
+## Accessibility
+
+- With a label it is `role="status"` named by the label, e.g. "Loading" or "Saving".
+- With `label={false}` it is hidden from assistive tech, so "Saving changes…" beside it is not read twice.
+- The colour follows the text colour, so the arc keeps the contrast of the text it sits beside.
+
+## Motion
+
+One linear turn every 900ms, run by a CSS animation on the compositor, so it keeps spinning while the main thread is busy. It pauses while off-screen. Reduced motion: the arc freezes in place.
+
+## Notes for AI
+
+Use Spinner for short, unmeasured waits, `size="sm"` inside buttons and beside small text. Pass `label={false}` whenever visible text describes the wait, and a specific `label` ("Saving") otherwise.
+
+Do not add a spinner to an Eased Button or Search Field yourself: they render this same spinner while loading. Do not set its size with width or height classes; use `size`, so the ring's weight scales too.
+
+## Related
+
+- [Progress](https://eased.dev/components/progress?ref=context7): a bar for waits you can measure.
+- [Skeleton](https://eased.dev/components/skeleton?ref=context7): placeholders that hold the layout.
+- [Button](https://eased.dev/components/button?ref=context7): renders this spinner while loading.

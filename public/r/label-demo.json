@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "label-demo",
+  "title": "Label demo",
+  "description": "A new-workspace form with required, optional and disabled fields.",
+  "registryDependencies": [
+    "https://eased.dev/r/label.json",
+    "https://eased.dev/r/eased-demo-frame.json",
+    "https://eased.dev/r/input.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/eased/label/label-demo.tsx",
+      "content": "\"use client\";\n\nimport { useId } from \"react\";\nimport { Input } from \"../input/input\";\nimport { DemoFrame } from \"../lib/demo-frame\";\nimport { Label } from \"./label\";\n\n/** A workspace form: required marker, an optional field, and a disabled one that says why. */\nexport function LabelDemo() {\n  const id = useId();\n  return (\n    <DemoFrame title=\"New workspace\">\n      <form className=\"flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-(--pad) py-4\" onSubmit={(e) => e.preventDefault()}>\n        <div className=\"flex flex-col gap-1.5\">\n          <Label htmlFor={`${id}-name`} required>\n            Workspace name\n          </Label>\n          <Input id={`${id}-name`} required defaultValue=\"Northwind Research\" />\n        </div>\n        <div className=\"flex flex-col gap-1.5\">\n          <Label htmlFor={`${id}-url`} optional>\n            Website\n          </Label>\n          <Input id={`${id}-url`} type=\"url\" placeholder=\"https://northwind.com\" />\n        </div>\n        <div className=\"flex flex-col gap-1.5\">\n          <Label htmlFor={`${id}-region`} disabled>\n            Data region\n          </Label>\n          <Input id={`${id}-region`} disabled defaultValue=\"EU (Frankfurt)\" aria-describedby={`${id}-region-note`} />\n          <p id={`${id}-region-note`} className=\"text-ui-sm text-text-muted\">\n            Set by your organisation. Ask an owner to change it.\n          </p>\n        </div>\n      </form>\n    </DemoFrame>\n  );\n}\n",
+      "type": "registry:example",
+      "target": "@components/eased/label/label-demo.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

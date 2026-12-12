@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "promo-banner-demo",
+  "title": "Promo Banner demo",
+  "description": "A 14-second flash bar that folds away over the season's sale card.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://eased.dev/r/promo-banner.json",
+    "https://eased.dev/r/eased-demo-frame.json",
+    "https://eased.dev/r/eased-fixtures.json",
+    "https://eased.dev/r/button.json",
+    "https://eased.dev/r/eased-commerce-core.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/eased/promo-banner/promo-banner-demo.tsx",
+      "content": "\"use client\";\n\nimport { AnimatePresence, motion } from \"motion/react\";\nimport { useState } from \"react\";\nimport { ProductArt } from \"../_primitives/commerce-core/commerce-core\";\nimport { FIXTURE_NOW } from \"../_primitives/fixtures/shared\";\nimport { productById, promo } from \"../_primitives/fixtures/ecommerce\";\nimport { Button } from \"../button/button\";\nimport { DemoFrame } from \"../lib/demo-frame\";\nimport { enter, exitFast, reducedFade, useSafeReducedMotion } from \"../lib/motion\";\nimport { PromoBanner } from \"./promo-banner\";\n\nconst SHELF = [\"p1\", \"p6\", \"p4\"].map(productById);\n\n/** Fern & Field's storefront: a flash bar that folds away at zero, over the season's sale card. */\nexport function PromoBannerDemo() {\n  const reduced = useSafeReducedMotion();\n  // A new key restarts the flash offer from its full length.\n  const [run, setRun] = useState(0);\n  const [gone, setGone] = useState(false);\n  const start = () => {\n    setGone(false);\n    setRun((r) => r + 1);\n  };\n\n  return (\n    <DemoFrame>\n      {/* A relative clock (now 0, ends at 14s) that starts when it mounts; a new key replays it. */}\n      <PromoBanner\n        key={run}\n        className=\"shrink-0\"\n        variant=\"bar\"\n        now={0}\n        endsAt={promo.flash.durationMs}\n        headline={promo.flash.headline}\n        detail={promo.flash.detail}\n        onCollapsed={() => setGone(true)}\n      />\n      <div className=\"flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-(--pad)\">\n        <PromoBanner\n          variant=\"card\"\n          now={FIXTURE_NOW}\n          endsAt={promo.endsAt}\n          headline={promo.headline}\n          detail={promo.detail}\n          code={promo.code}\n          action={\n            <Button variant=\"secondary\" size=\"sm\">\n              Shop the sale\n            </Button>\n          }\n        />\n        <div className=\"grid grid-cols-3 gap-2\">\n          {SHELF.map((p) => (\n            <ProductArt key={p.id} kind={p.art} color={p.variants[0].hex} label={p.name} className=\"h-24 rounded-control\" />\n          ))}\n        </div>\n        <AnimatePresence>\n          {gone && (\n            <motion.div\n              className=\"-mt-1 flex justify-center\"\n              initial={{ opacity: 0, y: reduced ? 0 : 4 }}\n              animate={{ opacity: 1, y: 0, transition: reduced ? reducedFade : enter }}\n              exit={{ opacity: 0, transition: exitFast }}\n            >\n              <Button variant=\"ghost\" size=\"sm\" onClick={start}>\n                Replay the flash offer\n              </Button>\n            </motion.div>\n          )}\n        </AnimatePresence>\n      </div>\n    </DemoFrame>\n  );\n}\n",
+      "type": "registry:example",
+      "target": "@components/eased/promo-banner/promo-banner-demo.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agency-work",
+  "title": "Agency: Selected work",
+  "description": "Project covers in rows of a wide and a narrow tile with a filter by discipline; the grid reflows on a spring.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://eased.dev/r/eased-tokens.json",
+    "https://eased.dev/r/eased-motion.json",
+    "https://eased.dev/r/agency-core.json",
+    "https://eased.dev/r/segmented.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/eased/templates/agency/work.tsx",
+      "content": "\"use client\";\n\nimport { AnimatePresence, motion } from \"motion/react\";\nimport { useState } from \"react\";\nimport { enter, exit, reducedFade, smooth, useSafeReducedMotion } from \"../../lib/motion\";\nimport { Segmented } from \"../../segmented/segmented\";\nimport { ClientCover } from \"./client-art\";\nimport { projects, work, type Discipline, type Project } from \"./content\";\nimport { ArrowLink, Section, useHref } from \"./kit\";\n\ntype Filter = \"All\" | Discipline;\n\n/**\n * Where a cover sits in the grid from lg, by its place in the filtered list, as a studio's work\n * grid runs: rows of a wide cover and a narrow one on twelve columns (7 and 5), the wide one\n * swapping sides each row, and a last cover on its own across the page. The narrow cover takes\n * its row's height from the wide one.\n */\nfunction span(i: number, count: number) {\n  if (i === count - 1 && count % 2 === 1) return { li: \"lg:col-span-12\", cover: \"lg:aspect-[2/1]\" };\n  return i % 4 === 0 || i % 4 === 3 ? { li: \"lg:col-span-7\", cover: \"lg:aspect-[16/9]\" } : { li: \"lg:col-span-5\", cover: \"lg:aspect-auto lg:min-h-0 lg:flex-1\" };\n}\n\n/**\n * Selected work: a filter by discipline over a grid of covers in two sizes, each cover the\n * client's work as its case study opens. Filtering fades the leavers out and slides the rest to\n * their new places on the smooth spring; a cover whose size changes is a new item, so it\n * cross-fades instead and the drawings never stretch. The count shown is announced politely.\n * Under reduced motion the grid changes at once with a fade.\n */\nexport function Work() {\n  const [filter, setFilter] = useState<Filter>(\"All\");\n  const reduced = useSafeReducedMotion();\n  const shown = filter === \"All\" ? projects : projects.filter((p) => p.disciplines.includes(filter));\n  const options = [work.all, ...work.filters].map((value) => ({ value: value as Filter, label: value }));\n\n  return (\n    <Section id=\"work\" label={work.label} className=\"flex flex-col gap-pad-lg\">\n      <div className=\"flex flex-wrap items-center justify-between gap-in\">\n        <div className=\"max-w-full overflow-x-auto [scrollbar-width:none]\">\n          <Segmented options={options} value={filter} onValueChange={setFilter} aria-label=\"Filter by discipline\" />\n        </div>\n        <ArrowLink href={work.more.href}>{work.more.label}</ArrowLink>\n      </div>\n      <p aria-live=\"polite\" className=\"sr-only\">\n        {shown.length === 1 ? work.results.one : work.results.other.replace(\"{count}\", String(shown.length))}\n      </p>\n      <ul className=\"grid gap-x-tiles gap-y-pad-lg overflow-x-clip sm:grid-cols-2 lg:grid-cols-12 lg:gap-y-group\">\n        <AnimatePresence initial={false} mode=\"popLayout\">\n          {shown.map((p, i) => {\n            const place = span(i, shown.length);\n            return (\n              <motion.li\n                key={`${p.id}-${place.li}`}\n                layout={reduced ? false : \"position\"}\n                initial={{ opacity: 0 }}\n                animate={{ opacity: 1 }}\n                exit={{ opacity: 0, transition: reduced ? reducedFade : exit }}\n                transition={reduced ? reducedFade : { layout: smooth, opacity: enter }}\n                className={`flex min-w-0 flex-col ${place.li}`}\n              >\n                <WorkCard project={p} coverClassName={place.cover} />\n              </motion.li>\n            );\n          })}\n        </AnimatePresence>\n      </ul>\n    </Section>\n  );\n}\n\n/**\n * A cover and its caption; the whole card is one link (rule 59), its cover lifting a shade on\n * hover. `coverClassName` sizes the cover (4:3 unless it says otherwise).\n */\nexport function WorkCard({ project, coverClassName = \"\" }: { project: Project; coverClassName?: string }) {\n  const to = useHref();\n  return (\n    <article className=\"group relative flex flex-1 flex-col gap-in\">\n      <div className={`image-ring relative aspect-[4/3] overflow-hidden rounded-panel ${coverClassName}`}>\n        <div aria-hidden className=\"absolute inset-0 transition-transform duration-(--eased-duration-fast) ease-enter group-hover-fine:scale-[1.02] reduced:transition-none\">\n          <ClientCover id={project.id} />\n        </div>\n      </div>\n      <div className=\"flex min-w-0 flex-col gap-1\">\n        <div className=\"flex items-baseline justify-between gap-in\">\n          <h3 className=\"text-ui-md font-medium text-text\">\n            <a href={to(`/work/${project.id}`)} className=\"focus-ring rounded-control-xs after:absolute after:inset-0 after:rounded-panel\">\n              {project.client}\n            </a>\n          </h3>\n          <span className=\"text-ui text-text-muted tabular-nums\">{project.year}</span>\n        </div>\n        <p className=\"text-ui text-pretty text-text-secondary\">{project.title}</p>\n        <p className=\"text-ui-sm text-text-muted\">{project.disciplines.join(\", \")}</p>\n      </div>\n    </article>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/eased/templates/agency/work.tsx"
+    }
+  ],
+  "meta": {
+    "template": "agency",
+    "kind": "template-section",
+    "industries": [
+      "media"
+    ]
+  },
+  "type": "registry:block"
+}

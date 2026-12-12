@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "breadcrumb",
   "title": "Breadcrumb",
-  "description": "An animated breadcrumb for React and shadcn, folding middle crumbs into a menu when space runs out.",
+  "description": "Animated breadcrumb for React and shadcn that folds the middle crumbs into a menu when the trail runs out of room.",
   "dependencies": [],
   "registryDependencies": [
     "https://eased.dev/r/eased-tokens.json",
@@ -18,7 +18,7 @@
     }
   ],
   "meta": {
-    "details": "A trail from the root to the current page that folds its middle crumbs into a menu when it runs out of room, measured rather than guessed, with links that underline on hover.",
+    "details": "A trail from the root to the current page that folds its middle crumbs into a menu when it runs out of room, measured rather than guessed. Links underline on hover.",
     "industries": [
       "saas",
       "devtools",

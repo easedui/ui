@@ -59,7 +59,9 @@ export function SegmentedDemo() {
               <NumberRoll value={total} locale="en-US" />
             </p>
           </div>
-          <Badge tone={data.delta < 0 ? "danger" : "success"}>{pct.format(data.delta)}</Badge>
+          <Badge tone={data.delta < 0 ? "danger" : "success"}>
+            <TextSwap>{pct.format(data.delta)}</TextSwap>
+          </Badge>
         </div>
 
         <div className="flex min-h-0 flex-1 flex-col gap-2">
@@ -77,8 +79,8 @@ export function SegmentedDemo() {
             ))}
           </div>
           <div className="flex justify-between text-ui-xs text-text-muted tabular-nums">
-            <span>{data.axis[0]}</span>
-            <span>{data.axis[1]}</span>
+            <TextSwap>{data.axis[0]}</TextSwap>
+            <TextSwap>{data.axis[1]}</TextSwap>
           </div>
         </div>
       </div>

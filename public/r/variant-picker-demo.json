@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "variant-picker-demo",
+  "title": "Variant Picker demo",
+  "description": "The Ridgeline Down Jacket in three colourways, one marked down, with thin stock and a sold-out size.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://eased.dev/r/variant-picker.json",
+    "https://eased.dev/r/eased-demo-frame.json",
+    "https://eased.dev/r/eased-fixtures.json",
+    "https://eased.dev/r/button.json",
+    "https://eased.dev/r/eased-commerce-core.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/eased/variant-picker/variant-picker-demo.tsx",
+      "content": "\"use client\";\n\nimport { AnimatePresence, motion } from \"motion/react\";\nimport { useState } from \"react\";\nimport { ProductArt } from \"../_primitives/commerce-core/commerce-core\";\nimport { productById, productVariants } from \"../_primitives/fixtures/ecommerce\";\nimport { Button } from \"../button/button\";\nimport { DemoFrame } from \"../lib/demo-frame\";\nimport { enter, exit, reducedFade, useSafeReducedMotion } from \"../lib/motion\";\nimport { VariantPicker, type PickerVariant } from \"./variant-picker\";\n\nconst jacket = productById(\"p1\");\nconst VARIANTS: PickerVariant[] = productVariants(jacket);\n\n/** Fern & Field's down jacket: Clay is the marked-down colourway with thin stock; Moss is out in M. */\nexport function VariantPickerDemo() {\n  const reduced = useSafeReducedMotion();\n  const [id, setId] = useState(\"p1-0-S\");\n  const v = VARIANTS.find((x) => x.id === id)!;\n  const out = v.stock <= 0;\n\n  return (\n    <DemoFrame>\n      <div className=\"flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-(--pad)\">\n        <div className=\"flex items-center gap-3\">\n          <span className=\"relative grid size-14 shrink-0 overflow-hidden rounded-control *:col-start-1 *:row-start-1\">\n            <AnimatePresence initial={false}>\n              <motion.span\n                key={v.color}\n                className=\"grid\"\n                initial={{ opacity: 0, filter: reduced ? \"none\" : \"blur(4px)\" }}\n                animate={{ opacity: 1, filter: \"blur(0px)\", transition: reduced ? reducedFade : { duration: 0.3, ease: enter.ease } }}\n                exit={{ opacity: 0, transition: reduced ? reducedFade : { ...exit, delay: 0.1 } }}\n              >\n                <ProductArt kind={jacket.art} color={v.swatch} label={`${jacket.name} in ${v.color}`} className=\"size-14 rounded-control\" />\n              </motion.span>\n            </AnimatePresence>\n          </span>\n          <div className=\"min-w-0\">\n            <p className=\"truncate text-ui font-medium text-text\">{jacket.name}</p>\n            <p className=\"truncate text-ui-sm text-text-muted\">{jacket.blurb}</p>\n          </div>\n        </div>\n        <VariantPicker\n          variants={VARIANTS}\n          value={id}\n          onValueChange={setId}\n          sizeGuide={\n            <Button variant=\"ghost\" size=\"sm\" edge=\"end\" hitArea={false} className=\"h-6!\">\n              Size guide\n            </Button>\n          }\n        />\n        <Button variant={out ? \"secondary\" : \"primary\"} size=\"lg\" className=\"mt-auto w-full shrink-0\">\n          {out ? \"Notify me when it’s back\" : \"Add to bag\"}\n        </Button>\n      </div>\n    </DemoFrame>\n  );\n}\n",
+      "type": "registry:example",
+      "target": "@components/eased/variant-picker/variant-picker-demo.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

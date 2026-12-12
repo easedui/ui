@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nonprofit-close",
+  "title": "Nonprofit: Close",
+  "description": "The ask centred and set larger than any heading above it, ink on a full-bleed band of the sun with a row of full jars rising from its foot, and one Donate action.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://eased.dev/r/eased-tokens.json",
+    "https://eased.dev/r/eased-motion.json",
+    "https://eased.dev/r/nonprofit-core.json",
+    "https://eased.dev/r/template-core.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/eased/templates/nonprofit/close.tsx",
+      "content": "import { ClosingBand } from \"../_shared/closing-band\";\nimport { Jar } from \"./art\";\nimport { close } from \"./content\";\nimport { COLUMN } from \"./kit\";\n\n/**\n * The close, centred on a full-bleed band of the sun: the ask set larger than any heading above\n * it in ink, a line under it, one action (Donate, ink with paper type), and a row of full jars\n * rising from the band's foot.\n */\nexport function Close() {\n  return (\n    <div data-nf-sun=\"\">\n      <ClosingBand\n        {...close}\n        art={\n          <div className=\"absolute inset-x-0 -bottom-8 flex justify-center gap-[3%] px-4 sm:-bottom-12\">\n            {[0, 1, 2, 3, 4, 5, 6].map((i) => (\n              <Jar key={i} fill={1} instant lid=\"var(--nf-ink)\" className={`w-[10%] max-w-24 ${i === 0 || i === 6 ? \"max-sm:hidden\" : \"\"}`} />\n            ))}\n          </div>\n        }\n        className=\"bg-bg pt-section pb-[calc(var(--spacing-section)+5rem)] sm:pb-[calc(var(--spacing-section)+8rem)]\"\n        contentClassName={`${COLUMN} items-center gap-pad-lg text-center [&_p]:mx-auto max-sm:[&_a]:h-12 max-sm:[&_a]:px-6`}\n        titleClassName=\"mx-auto max-w-5xl font-display text-[clamp(3.75rem,11vw,10rem)] leading-[0.95] font-bold tracking-[-0.055em]\"\n      />\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/eased/templates/nonprofit/close.tsx"
+    }
+  ],
+  "meta": {
+    "template": "nonprofit",
+    "kind": "template-section",
+    "industries": [
+      "health"
+    ]
+  },
+  "type": "registry:block"
+}

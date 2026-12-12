@@ -2,7 +2,7 @@
 
 # Mac menu popover
 
-> An animated macOS menu bar popover for React and shadcn, for Tauri and Electron apps.
+> macOS menu bar popover for React and shadcn, for Tauri and Electron apps: the panel grows from its arrow tip and reverses mid-flight.
 
 - Docs and live demo: https://eased.dev/components/mac-menu-popover?ref=context7
 - Source: [src/registry/eased/mac-menu-popover/](../../src/registry/eased/mac-menu-popover/)

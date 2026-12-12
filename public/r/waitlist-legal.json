@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "waitlist-legal",
+  "title": "Waitlist: Legal",
+  "description": "Privacy and terms for the waitlist in one narrow column.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://eased.dev/r/eased-tokens.json",
+    "https://eased.dev/r/eased-motion.json",
+    "https://eased.dev/r/waitlist-core.json",
+    "https://eased.dev/r/template-core.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/eased/templates/waitlist/legal.tsx",
+      "content": "import { LegalPage } from \"../_shared/legal\";\nimport { legalLabels, legalNote, privacy, terms } from \"./content-legal\";\nimport { COLUMN } from \"./kit\";\n\n/** Privacy and terms: the shared legal page in one narrow column, as short as the waitlist's rules are. */\nexport function Legal({ doc }: { doc: \"privacy\" | \"terms\" }) {\n  return (\n    <LegalPage\n      doc={doc === \"privacy\" ? privacy : terms}\n      labels={legalLabels}\n      note={\n        <p role=\"note\" className=\"rounded-control border border-line-subtle bg-surface-sunken px-pad-sm py-in text-ui-sm text-text-secondary\">\n          {legalNote}\n        </p>\n      }\n      className={`${COLUMN} pt-group pb-section`}\n      titleClassName=\"font-display text-display-5xl font-semibold tracking-display sm:text-display-6xl\"\n      bodyClassName=\"lg:grid-cols-1\"\n      contentsClassName=\"lg:static\"\n    />\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/eased/templates/waitlist/legal.tsx"
+    }
+  ],
+  "meta": {
+    "template": "waitlist",
+    "kind": "template-section",
+    "industries": [
+      "saas"
+    ]
+  },
+  "type": "registry:block"
+}

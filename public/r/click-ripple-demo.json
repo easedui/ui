@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "click-ripple-demo",
+  "title": "Click Ripple demo",
+  "description": "A settings panel where every press rings at the point you click, on the canvas and on the buttons, played once on its own first.",
+  "registryDependencies": [
+    "https://eased.dev/r/click-ripple.json",
+    "https://eased.dev/r/button.json",
+    "https://eased.dev/r/eased-demo-core.json",
+    "https://eased.dev/r/eased-demo-frame.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/eased/click-ripple/click-ripple-demo.tsx",
+      "content": "\"use client\";\n\nimport { useRef } from \"react\";\nimport { DEMO_PRESS, useDemoTimeline, type DemoPressDetail } from \"../_primitives/demo-core/demo-core\";\nimport { Button } from \"../button/button\";\nimport { DemoFrame } from \"../lib/demo-frame\";\nimport { ClickRipple } from \"./click-ripple\";\n\n/** Where the opening presses land, as fractions of each element's box. */\nconst PRESSES = [\n  { on: \"canvas\", at: [0.32, 0.4] },\n  { on: \"canvas\", at: [0.7, 0.62] },\n  { on: \"save\", at: [0.55, 0.55] },\n] as const;\n\nconst STEPS = [\n  { id: \"wait\", duration: 300 },\n  ...PRESSES.map((_, i) => ({ id: `press-${i}`, duration: 650 })),\n] as const;\n\n/**\n * A recording-ready panel: every press rings where it lands, on the canvas and on the buttons.\n * It plays three presses on its own after a beat (Replay plays them again); then it is yours\n * to click.\n */\nexport function ClickRippleDemo() {\n  const root = useRef<HTMLDivElement>(null);\n  const timeline = useDemoTimeline(STEPS, {\n    loop: false,\n    observe: root,\n    onStep: (id) => {\n      const press = PRESSES[Number(id.split(\"-\")[1])];\n      const el = press && root.current?.querySelector(`[data-demo=\"${press.on}\"]`);\n      if (!el) return;\n      const r = el.getBoundingClientRect();\n      const detail: DemoPressDetail = { clientX: r.left + r.width * press.at[0], clientY: r.top + r.height * press.at[1] };\n      el.dispatchEvent(new CustomEvent(DEMO_PRESS, { bubbles: true, detail }));\n    },\n  });\n\n  return (\n    <DemoFrame\n      title=\"Click Ripple\"\n      actions={\n        <Button variant=\"ghost\" size=\"sm\" edge=\"end\" onClick={timeline.restart}>\n          Replay\n        </Button>\n      }\n    >\n      {/* One ripple for the whole panel: presses on the canvas and the buttons all bubble to it. */}\n      <div ref={root} className=\"relative flex min-h-0 flex-1 flex-col gap-4 p-(--pad) select-none\">\n        <div data-demo=\"canvas\" className=\"flex min-h-0 flex-1 cursor-pointer items-center justify-center rounded-panel border border-line-subtle bg-surface-sunken\">\n          <p className=\"text-ui-sm text-text-muted\">Click anywhere</p>\n        </div>\n        <div className=\"flex items-center justify-end gap-2\">\n          <Button>Cancel</Button>\n          <Button data-demo=\"save\" variant=\"primary\">\n            Save changes\n          </Button>\n        </div>\n        <ClickRipple />\n      </div>\n    </DemoFrame>\n  );\n}\n",
+      "type": "registry:example",
+      "target": "@components/eased/click-ripple/click-ripple-demo.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

@@ -77,7 +77,7 @@ export function Badge({
           animate={{ opacity: 1, scale: 1 }}
           exit={reduced ? { opacity: 0, transition: reducedFade } : { opacity: 0, scale: 0.9, transition: exitFast }}
           transition={reduced ? reducedFade : snappy}
-          className={`inline-flex shrink-0 items-center justify-center font-medium whitespace-nowrap tabular-nums ${s.box} ${
+          className={`inline-flex shrink-0 items-center justify-center font-medium whitespace-nowrap tabular-nums transition-colors duration-150 ease-standard ${s.box} ${
             countOnly ? `${s.count} rounded-pill` : "rounded-control-xs"
           } ${TONES[tone]} ${className}`}
         >

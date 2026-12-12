@@ -2,7 +2,7 @@
 
 # Switch
 
-> An animated switch for React and shadcn, which becomes a full settings row when given a label.
+> Toggle switch for React and shadcn: the thumb stretches toward where it is going, and a label turns it into a settings row.
 
 - Docs and live demo: https://eased.dev/components/switch?ref=context7
 - Source: [src/registry/eased/switch/](../../src/registry/eased/switch/)

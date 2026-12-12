@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "code-tabs",
   "title": "Code Tabs",
-  "description": "Animated code tabs for React and shadcn, showing several files or one command per package manager.",
+  "description": "Code tabs for React and shadcn: several files or one install command per package manager, with the pnpm or npm choice synced across the page.",
   "dependencies": [
     "motion",
     "@base-ui/react",

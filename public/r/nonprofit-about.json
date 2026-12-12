@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nonprofit-about",
+  "title": "Nonprofit: About",
+  "description": "How the charity works, the team as drawn initials and the governance lines as bracketed placeholders.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://eased.dev/r/eased-tokens.json",
+    "https://eased.dev/r/eased-motion.json",
+    "https://eased.dev/r/nonprofit-core.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/eased/templates/nonprofit/about.tsx",
+      "content": "import { aboutPage } from \"./content\";\nimport { Figure } from \"./drawings\";\nimport { COLUMN, NOTE, PageHead, Reveal, SECTION } from \"./kit\";\n\n/**\n * About: what the charity does and how, the team drawn as figures (invented people), and the\n * governance lines, every one a bracketed placeholder until you write your own.\n */\nexport function About() {\n  return (\n    <>\n      <div className={`${COLUMN} pt-pad-xl pb-group`}>\n        <PageHead label={aboutPage.label} title={aboutPage.title} lead={aboutPage.lead} />\n      </div>\n      <div className={`${COLUMN} ${SECTION} grid gap-group border-t border-line-subtle lg:grid-cols-[4fr_8fr] lg:gap-group-lg`}>\n        <Reveal>\n          <h2 className=\"font-display text-display-4xl font-semibold tracking-display text-text\">{aboutPage.story.title}</h2>\n        </Reveal>\n        <Reveal index={1} className=\"flex max-w-2xl flex-col gap-pad-md\">\n          {aboutPage.story.body.map((p) => (\n            <p key={p} className=\"text-ui-lg text-pretty text-text\">\n              {p}\n            </p>\n          ))}\n        </Reveal>\n      </div>\n      <div className={`${COLUMN} ${SECTION} flex flex-col gap-group border-t border-line-subtle`}>\n        <Reveal>\n          <h2 className=\"font-display text-display-4xl font-semibold tracking-display text-text\">{aboutPage.people.title}</h2>\n        </Reveal>\n        <ul className=\"grid grid-cols-2 gap-tiles-lg lg:grid-cols-4\">\n          {aboutPage.people.list.map((person, i) => (\n            <li key={person.name}>\n              <Reveal index={i} className=\"flex flex-col gap-pad-sm\">\n                <Figure index={i} className=\"aspect-square w-full\" />\n                <span className=\"flex flex-col\">\n                  <span className=\"text-ui-md font-medium text-text\">{person.name}</span>\n                  <span className=\"text-ui text-text-secondary\">{person.role}</span>\n                </span>\n              </Reveal>\n            </li>\n          ))}\n        </ul>\n        <p className={NOTE}>{aboutPage.people.note}</p>\n      </div>\n      <div className={`${COLUMN} ${SECTION} grid gap-group border-t border-line-subtle lg:grid-cols-[4fr_8fr] lg:gap-group-lg`}>\n        <Reveal>\n          <h2 className=\"font-display text-display-4xl font-semibold tracking-display text-text\">{aboutPage.governance.title}</h2>\n        </Reveal>\n        <Reveal index={1}>\n          <ul className=\"flex flex-col border-t border-line\">\n            {aboutPage.governance.items.map((item) => (\n              <li key={item} className=\"border-b border-line py-pad-sm text-ui-md text-text-secondary\">\n                {item}\n              </li>\n            ))}\n          </ul>\n        </Reveal>\n      </div>\n    </>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/eased/templates/nonprofit/about.tsx"
+    }
+  ],
+  "meta": {
+    "template": "nonprofit",
+    "kind": "template-section",
+    "industries": [
+      "health"
+    ]
+  },
+  "type": "registry:block"
+}

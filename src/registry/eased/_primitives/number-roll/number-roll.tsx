@@ -6,10 +6,11 @@ import {
   motion,
   useMotionValue,
   useTransform,
+  type AnimationPlaybackControls,
   type MotionValue,
   type Transition,
 } from "motion/react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { exitFast, fade, instant, snappy, useSafeReducedMotion } from "../../lib/motion";
 
 export type RollDirection = "up" | "down";
@@ -154,15 +155,84 @@ export function NumberRoll({
 
   const enterY = `${dir * 50}%`;
 
+  // The box follows the digits' in-flow width (parts leaving under popLayout are absolute, so
+  // they don't count) and rides the digits' own spring. The parts measure their layout while
+  // the box still has its old width, so they slide by exactly what the box gains or loses:
+  // box and digits move as one whether the number sits at the start, centre or end of a line.
+  const width = useMotionValue<number | "auto">("auto");
+  const box = useRef<HTMLSpanElement>(null);
+  const digits = useRef<HTMLSpanElement>(null);
+  const settings = useRef({ roll, transition, label });
+  useLayoutEffect(() => {
+    settings.current = { roll, transition, label };
+  });
+  // Only a resize in the frame the number changed may spring. The flag outlives this frame's
+  // ResizeObserver pass (the first rAF runs before it) and is cleared in the next, so a later
+  // font or breakpoint resize after a same-width change (12 → 13) jumps.
+  const fresh = useRef(false);
+  const first = useRef(true);
+  useLayoutEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    fresh.current = true;
+    let next = 0;
+    const frame = requestAnimationFrame(() => {
+      next = requestAnimationFrame(() => {
+        fresh.current = false;
+      });
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      cancelAnimationFrame(next);
+    };
+  }, [label]);
+
+  useLayoutEffect(() => {
+    const el = digits.current!;
+    let spring: AnimationPlaybackControls | undefined;
+    // Motion paints a motion value on the next frame; write the style too, so a jump lands in this one.
+    const jump = (to: number | "auto") => {
+      spring?.stop();
+      width.jump(to);
+      box.current!.style.width = typeof to === "number" ? `${to}px` : to;
+    };
+    // ResizeObserver reports after layout and before paint. Only a new value springs: the first
+    // measure, a late web font, a breakpoint, `animated={false}` and reduced motion jump.
+    const ro = new ResizeObserver(([entry]) => {
+      const { roll, transition } = settings.current;
+      // Hidden (display: none) reads 0: go back to auto, so showing it again doesn't spring open.
+      if (!el.getClientRects().length) {
+        return jump("auto");
+      }
+      const to = entry.borderBoxSize[0].inlineSize;
+      const changed = fresh.current;
+      fresh.current = false;
+      if (roll && changed && width.get() !== "auto") spring = animate(width, to, transition);
+      else jump(to);
+    });
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      spring?.stop();
+    };
+  }, [width]);
+
   return (
-    <span className={`relative inline-flex whitespace-nowrap tabular-nums ${className}`}>
+    // A spring on `width` is a deliberate exception to rule 75, as in TextSwap: one inline box,
+    // a handful of frames, and it is what lets the neighbours glide rather than snap.
+    <motion.span ref={box} style={{ width }} className={`relative inline-flex whitespace-nowrap tabular-nums ${className}`}>
       {!ariaHidden && <span className="sr-only">{label}</span>}
-      <span aria-hidden className="inline-flex select-none">
+      <span ref={digits} aria-hidden className="inline-flex select-none">
         <AnimatePresence mode="popLayout" initial={false}>
           {parts.map((part) => (
             <motion.span
               key={part.key}
               layout={roll ? "position" : false}
+              // Measure only when the number changes, not when a leaving part is removed mid-spring:
+              // a re-measure there restarts the slide off the box's clock and the digits drift.
+              layoutDependency={label}
               className="inline-block whitespace-pre"
               initial={roll ? { opacity: 0, y: enterY, filter: "blur(2px)" } : { opacity: 0 }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -182,7 +252,7 @@ export function NumberRoll({
           ))}
         </AnimatePresence>
       </span>
-    </span>
+    </motion.span>
   );
 }
 

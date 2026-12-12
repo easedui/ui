@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "switch",
   "title": "Switch",
-  "description": "An animated switch for React and shadcn, which becomes a full settings row when given a label.",
+  "description": "Toggle switch for React and shadcn: the thumb stretches toward where it is going, and a label turns it into a settings row.",
   "dependencies": [
     "@base-ui/react"
   ],

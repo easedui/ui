@@ -113,7 +113,7 @@ export function RadioCards<V extends string>({ className = "", columns = 1, onVa
       <BaseRadioGroup<V>
         {...props}
         onValueChange={(v) => onValueChange?.(v)}
-        className={`grid auto-rows-fr gap-2 ${COLUMNS[columns]} ${className}`}
+        className={`isolate grid auto-rows-fr gap-2 ${COLUMNS[columns]} ${className}`}
       >
         <IndicatorGroup>{children}</IndicatorGroup>
       </BaseRadioGroup>
@@ -144,8 +144,10 @@ export function RadioCard<V extends string>({ value, title, description, meta, i
       aria-describedby={description ? `${id}-desc` : undefined}
       render={(htmlProps, state) => (
         <span {...htmlProps}>
-          {state.checked && <Indicator className="-inset-px rounded-[calc(var(--eased-radius-control)+1px)] border border-brand-line bg-brand-subtle" />}
-          <span className="relative flex min-w-0 items-start gap-2.5">
+          {/* Three layers across all cards: fills, then the travelling ring, then every card's
+              content, so the ring passes behind the text of the cards it crosses. */}
+          {state.checked && <Indicator className="-inset-px z-1 rounded-[calc(var(--eased-radius-control)+1px)] border border-brand-line bg-brand-subtle" />}
+          <span className="relative z-2 flex min-w-0 items-start gap-2.5">
             {icon && <span className="flex h-5 shrink-0 items-center text-text-secondary [&_svg]:size-4">{icon}</span>}
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
               <span className="flex min-w-0 items-baseline gap-2">
@@ -171,8 +173,7 @@ export function RadioCard<V extends string>({ value, title, description, meta, i
           state.disabled
             ? "cursor-not-allowed bg-surface-sunken"
             : state.checked
-              ? // Above its siblings: the highlight travels inside this card, and moving up it would pass under the opaque cards below.
-                "z-1 cursor-default"
+              ? "cursor-default"
               : "cursor-pointer hover-fine:border-line hover-fine:bg-surface-hover"
         } ${className}`
       }

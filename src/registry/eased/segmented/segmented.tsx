@@ -93,8 +93,8 @@ export function Segmented<V extends string>({
                 {state.checked && (
                   <Indicator className="inset-0 radius-nested bg-surface-raised shadow-thumb" />
                 )}
-                {option.icon && <span className="relative flex size-4 shrink-0 items-center justify-center [&_svg]:size-4">{option.icon}</span>}
-                {option.label !== undefined && <span className="relative truncate">{option.label}</span>}
+                {option.icon && <span className="relative z-1 flex size-4 shrink-0 items-center justify-center [&_svg]:size-4">{option.icon}</span>}
+                {option.label !== undefined && <span className="relative z-1 truncate">{option.label}</span>}
               </button>
             )}
             className={(state) =>

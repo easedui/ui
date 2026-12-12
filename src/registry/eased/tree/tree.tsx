@@ -325,12 +325,12 @@ function Item({ flat, pos, size, ctx }: { flat: Flat; pos: number; size: number;
         style={{ paddingLeft: `calc(var(--tree-indent) * ${depth} + 6px)` }}
       >
         {selected && <Indicator name="tree-selection" className="inset-0 rounded-control-sm bg-surface-active" />}
-        <span className="relative flex size-4 shrink-0 items-center justify-center text-text-muted">{folder && <Chevron open={expanded} />}</span>
+        <span className="relative z-1 flex size-4 shrink-0 items-center justify-center text-text-muted">{folder && <Chevron open={expanded} />}</span>
         {icon !== null && icon !== undefined && (
-          <span className="relative flex size-4 shrink-0 items-center justify-center text-text-muted">{icon}</span>
+          <span className="relative z-1 flex size-4 shrink-0 items-center justify-center text-text-muted">{icon}</span>
         )}
-        <span className="relative min-w-0 flex-1 truncate">{node.label}</span>
-        {node.meta !== undefined && <span className="relative shrink-0 text-ui-xs text-text-muted tabular-nums">{node.meta}</span>}
+        <span className="relative z-1 min-w-0 flex-1 truncate">{node.label}</span>
+        {node.meta !== undefined && <span className="relative z-1 shrink-0 text-ui-xs text-text-muted tabular-nums">{node.meta}</span>}
       </div>
       {folder && (
         <AutoHeight open={expanded}>

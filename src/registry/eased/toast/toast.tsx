@@ -247,6 +247,8 @@ export type ToasterProps = {
   swipeDirection?: ToastSwipeDirection | ToastSwipeDirection[];
   /** Accessible name of each toast's close button. Default "Dismiss". */
   closeLabel?: string;
+  /** Accessible name of the toast region, announced on F6. Default "Notifications". */
+  label?: string;
   /** Appended to the viewport's classes. */
   className?: string;
   /** Your app. Components inside can call `useToast()`. */
@@ -272,6 +274,7 @@ export function Toaster({
   container,
   swipeDirection,
   closeLabel = "Dismiss",
+  label = "Notifications",
   className = "",
   children,
 }: ToasterProps) {
@@ -283,6 +286,7 @@ export function Toaster({
       {children}
       <BaseToast.Portal container={container}>
         <BaseToast.Viewport
+          aria-label={label}
           data-side={top ? "top" : "bottom"}
           style={TOAST_VARS}
           className={`${container ? "absolute z-10" : "fixed z-50"} w-[22rem] max-w-[calc(100%_-_32px)] outline-none ${PLACEMENT[position]} ${MOBILE_PLACEMENT} ${top ? SIDE.top : SIDE.bottom} ${className}`}

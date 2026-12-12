@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "kbd",
   "title": "Kbd",
-  "description": "An animated keycap for React and shadcn, pressing down when the real key does.",
+  "description": "Keyboard shortcut keycap (kbd) for React and shadcn that presses down while the real key is held.",
   "registryDependencies": [
     "https://eased.dev/r/eased-tokens.json"
   ],

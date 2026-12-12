@@ -194,7 +194,8 @@ export function ToggleGroupItem({ value, children, disabled, className = "", ...
               } ${state.pressed ? "[:has(+[data-pressed])>&]:opacity-100" : ""}`}
             />
           )}
-          <span className="relative flex items-center gap-1.5 [&_svg]:size-4 [&_svg]:shrink-0">{children}</span>
+          {/* z-1: above the highlight as it travels forward over this item from a later one. */}
+          <span className="relative z-1 flex items-center gap-1.5 [&_svg]:size-4 [&_svg]:shrink-0">{children}</span>
         </button>
       )}
       className={(state) =>

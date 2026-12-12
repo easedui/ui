@@ -19,8 +19,8 @@ export type AccordionProps<V extends string> = {
 
 /**
  * A stack of disclosures separated by hairlines. Base UI's Accordion supplies the
- * behaviour: buttons in headings, `aria-expanded`/`aria-controls`, arrow keys between
- * triggers, Home/End.
+ * behaviour: buttons in headings, `aria-expanded`/`aria-controls`, Enter and Space to
+ * toggle. Tab moves between triggers (in Base UI 1.9 arrow keys do not).
  */
 export function Accordion<V extends string>({ className = "", onValueChange, children, ...props }: AccordionProps<V>) {
   return (

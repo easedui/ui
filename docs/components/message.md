@@ -2,7 +2,7 @@
 
 # Message
 
-> An animated chat message for React and shadcn, rendering AI SDK UIMessage text and file parts.
+> Chat message bubble for React and shadcn that renders AI SDK messages, tightening the corners where consecutive bubbles meet.
 
 - Docs and live demo: https://eased.dev/components/message?ref=context7
 - Source: [src/registry/eased/message/](../../src/registry/eased/message/)
@@ -23,33 +23,136 @@ npx shadcn add https://eased.dev/r/message.json
 
 Import paths below assume the default `@/components` alias in `components.json`.
 
-A chat message for AI SDK `UIMessage`s: user messages in a sunken bubble, assistant messages flush.
+A chat message for AI SDK `UIMessage`s: the user's in a sunken bubble on the right, the assistant's flush on the left, with files as attachment chips above and an optional action row below.
 
-**Motion signature:** consecutive bubbles from one author merge, and the corners where they meet tighten from 16px to 6px as the next one lands, so the run reflows instead of snapping. New messages rise 8px once.
+## When to use
 
-```tsx
-{groupMessages(messages).map((g) => (
-  <div key={g.key} className="flex flex-col gap-1">
-    {g.messages.map(({ message, position }) => (
-      <Message key={message.id} message={message} position={position} actions={<CopyAction message={message} />} />
-    ))}
-  </div>
-))}
+- Each turn of an AI chat, fed straight from `useChat().messages`.
+- Person-to-person threads, grouped by `metadata.authorId`, where consecutive messages from one person should merge.
+- Any reply that needs Copy, Retry or thumbs under it.
+
+## When not to use
+
+- A full streaming thread with markdown, scroll-following and branches: that is the Pro Conversation; Message is its free bubble.
+- Notifications or system notices in a page: use an [Alert](https://eased.dev/components/alert?ref=context7) or a [Toast](https://eased.dev/components/toast?ref=context7).
+
+## Usage
+
+```tsx chat-thread.tsx
+import { groupMessages, type ChatMessage } from "@/components/eased/_primitives/chat-core/chat-core";
+import { CopyAction, Message } from "@/components/eased/message/message";
+
+export function ChatThread({ messages }: { messages: ChatMessage[] }) {
+  return (
+    <div className="flex flex-col gap-4">
+      {groupMessages(messages).map((g) => (
+        <div key={g.key} className="flex flex-col gap-1">
+          {g.messages.map(({ message, position }) => (
+            <Message
+              key={message.id}
+              message={message}
+              position={position}
+              actions={message.role === "assistant" ? <CopyAction message={message} /> : undefined}
+            />
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
 ```
 
-## Props
-- `message?`, `role?` (defaults to the message's), `position` (`single` | `first` | `middle` | `last`), `children` (replaces the text, e.g. a streaming Response), `actions`, `actionsVisible` (`hover` keeps its space while hidden | `always`), `animateIn`.
-- `MessageAction`: `label`, `onClick`, `pressed`, `children` (a 16px icon).
-- `CopyAction`: `message` or `text`; morphs to a check for 1.6s.
+`groupMessages` splits the list into runs from one author (by `metadata.authorId`, else the role) and starts a new run after a 5-minute pause when messages carry `metadata.createdAt`.
 
-The free bubble. The Pro thread (streaming markdown, branches, edit in place, the lift out of the composer) arrives with Conversation and Response.
+## Examples
 
-## Props
+### Messages that arrive later
 
-Unknown: this component's README has no props table yet. The installed source is the reference.
+Pass `animateIn` to messages added after the list first rendered, so they rise in once. Leave it off for history.
 
-## Reduced motion
+```tsx
+<Message message={message} position={position} animateIn={message.id === latestId} />
+```
 
-This component's README does not describe its reduced-motion branch. The rule every animated Eased component follows, from the [motion docs](https://eased.dev/docs/motion?ref=context7#reduced-motion):
+### Rendering the text yourself
 
-> Every animated component has a reduced branch. When the visitor's system asks for reduced motion, movement becomes a 100ms opacity fade (`reducedFade`) or nothing, and looping animations stop.
+`children` replaces the message's text, for markdown or a streaming renderer. File parts still show above it.
+
+```tsx
+<Message message={message}>
+  <Markdown>{messageText(message)}</Markdown>
+</Message>
+```
+
+### Feedback actions
+
+```tsx
+<Message
+  message={message}
+  actionsVisible="always"
+  actions={
+    <>
+      <CopyAction message={message} />
+      <MessageAction label="Good response" pressed={rating === "up"} onClick={() => rate("up")}>
+        <ThumbsUpIcon />
+      </MessageAction>
+    </>
+  }
+/>
+```
+
+## API reference
+
+### Message
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `message` | `ChatMessage` | | An AI SDK `UIMessage`. Its text and file parts are rendered. |
+| `role` | `"system" \| "user" \| "assistant"` | `message.role`, else `"assistant"` | User messages sit in a bubble on the right; everything else is flush left. |
+| `position` | `"single" \| "first" \| "middle" \| "last"` | `"single"` | Where it sits in a run from one author, from `groupMessages`. Sets which bubble corners tighten. |
+| `children` | `ReactNode` | | Replaces the rendered text. |
+| `actions` | `ReactNode` | | An action row under the message. |
+| `actionsVisible` | `"hover" \| "always"` | `"hover"` | `hover` shows the row on hover or focus with a mouse and always on touch; it keeps its space either way. |
+| `animateIn` | `boolean` | `false` | Rise in once on mount. |
+| `className` | `string` | `""` | |
+
+### MessageAction
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `string` | | The button's accessible name. |
+| `onClick` | `() => void` | | |
+| `pressed` | `boolean` | | Sets `aria-pressed`, for toggles such as thumbs up. |
+| `children` | `ReactNode` | | A 16px icon. |
+
+A 28px ghost icon button.
+
+### CopyAction
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `message` | `ChatMessage` | | Copies the message's text parts, joined. |
+| `text` | `string` | | Copies this instead. |
+
+## Accessibility
+
+- Files are a list named "Attachments"; each chip is named with its file name.
+- Action buttons are named by `label`; toggles expose `aria-pressed`.
+- `CopyAction` renames itself "Copied" and announces "Copied to clipboard" from a status region.
+- Hover-only actions still appear when focus moves into the message, so keyboard users can reach them.
+
+## Motion
+
+Consecutive bubbles from one author merge: the corners where they meet tighten from 16px to 6px over 200ms as the next message lands, so the run reflows instead of snapping. A message with `animateIn` rises 8px on the smooth spring as it fades in. The Copy icon swaps to a check with Eased's text swap and back after 1.6s. Reduced motion: corners change at once, new messages only fade, and the icon swap is a short fade.
+
+## Notes for AI
+
+Map `groupMessages(messages)` to one wrapper per group and pass each message its `position`; that is what merges the bubble corners. Set `animateIn` only for messages that arrive while the list is on screen.
+
+Do not draw your own bubble or corner radii around Message, and do not render file parts separately: Message shows them as attachment chips. For streaming markdown, pass the renderer as `children` rather than replacing Message.
+
+## Related
+
+- [Composer](https://eased.dev/components/composer?ref=context7): the input that sends these messages.
+- [Attachment Chip](https://eased.dev/components/attachment?ref=context7): how a message's files are shown.
+- [Thinking Bar](https://eased.dev/components/thinking-bar?ref=context7): the reasoning line above an assistant reply.
