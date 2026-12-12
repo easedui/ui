@@ -114,7 +114,7 @@ function MessageSlot({
               <ErrorText error={error} />
             </MessageLine>
           ) : description ? (
-            <MessageLine key="description" reduced={reduced} delay={0} tone="description">
+            <MessageLine key={typeof description === "string" ? `description:${description}` : "description"} reduced={reduced} delay={0} tone="description">
               <BaseField.Description className="min-w-0 text-pretty">{description}</BaseField.Description>
             </MessageLine>
           ) : null}

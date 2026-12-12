@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nonprofit-proof",
+  "title": "Nonprofit: Supporters",
+  "description": "A centred heading, four sample numbers that roll up once on first sight, and invented supporters set as five wordmarks in a ruled row.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://eased.dev/r/eased-tokens.json",
+    "https://eased.dev/r/eased-motion.json",
+    "https://eased.dev/r/nonprofit-core.json",
+    "https://eased.dev/r/template-core.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/eased/templates/nonprofit/proof.tsx",
+      "content": "import { ProofStrip } from \"../_shared/proof-strip\";\nimport { locale, proof, sampleNote } from \"./content\";\nimport { COLUMN, LABEL, NOTE, Reveal, SECTION } from \"./kit\";\n\n/** Each supporter's name set as its own wordmark in the template's sans, so five names read as five marks. */\nconst SET: Record<(typeof proof.marks)[number][\"style\"], string> = {\n  mono: \"font-mono text-ui-md uppercase tracking-[0.12em]\",\n  heavy: \"text-display-xl font-bold tracking-[-0.04em]\",\n  light: \"text-display-xl font-light tracking-[-0.02em]\",\n  caps: \"text-ui-md font-semibold uppercase tracking-[0.2em]\",\n  slab: \"text-display-xl font-semibold tracking-[-0.03em] underline decoration-[3px] underline-offset-[6px]\",\n};\n\n/**\n * Supporters and proof, centred: the heading set large and a line under it, four sample numbers\n * that roll up once on first sight, then the invented supporters' wordmarks in a ruled row\n * (template-core's ProofStrip). One quiet line says the figures are samples.\n */\nexport function Proof() {\n  return (\n    <section aria-labelledby=\"proof-title\" className={`${COLUMN} ${SECTION} flex flex-col gap-group`}>\n      <Reveal className=\"mx-auto flex max-w-3xl flex-col items-center gap-pad-md text-center\">\n        <p className={LABEL}>{proof.label}</p>\n        <h2 id=\"proof-title\" className=\"font-display text-[clamp(3rem,8vw,6.5rem)] leading-[0.95] font-bold tracking-[-0.05em] text-balance text-text\">\n          {proof.title}\n        </h2>\n        <p className=\"max-w-xl text-ui-md text-pretty text-text-secondary sm:text-ui-lg\">{proof.body}</p>\n      </Reveal>\n      <ProofStrip\n        label={proof.label}\n        marks={proof.marks.map((m) => ({ name: m.name, mark: <span className={`text-text ${SET[m.style]}`}>{m.name}</span> }))}\n        numbers={proof.numbers}\n        columns={5}\n        locale={locale}\n        className=\"gap-group [&>dl]:-order-1 [&>dl]:text-center\"\n        marksClassName=\"max-md:[&>li:last-child]:col-span-2\"\n        cellClassName=\"min-h-28 px-pad-sm\"\n        numberClassName=\"font-display text-[clamp(2.75rem,5vw,4.5rem)] leading-[1.15] font-bold tracking-[-0.05em] text-text\"\n      />\n      <p className={`${NOTE} text-center`}>{sampleNote}</p>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/eased/templates/nonprofit/proof.tsx"
+    }
+  ],
+  "meta": {
+    "template": "nonprofit",
+    "kind": "template-section",
+    "industries": [
+      "health"
+    ]
+  },
+  "type": "registry:block"
+}

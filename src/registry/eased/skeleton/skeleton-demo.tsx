@@ -68,13 +68,19 @@ export function SkeletonDemo() {
 
       <div className="mt-auto border-t border-line-subtle p-4">
         <p className="mb-2 text-ui-xs font-medium tracking-caps text-text-muted uppercase">Release notes</p>
-        {loading ? (
-          <SkeletonText lines={2} />
-        ) : (
-          <p className="text-pretty text-ui-sm text-text-secondary">
+        {/* The paragraph keeps its own box while loading and the lines overlay it, so the handoff never changes the height. */}
+        <div aria-busy={loading} className="relative">
+          <p
+            className={`text-pretty text-ui-sm text-text-secondary ${
+              loading
+                ? "opacity-0"
+                : "transition-opacity duration-(--eased-duration-standard) ease-enter reduced:duration-(--eased-duration-instant)"
+            }`}
+          >
             Skeletons now share one shimmer across the page, and hand off to content in place.
           </p>
-        )}
+          <SkeletonText lines={2} loading={loading} className="absolute inset-0 overflow-clip" />
+        </div>
       </div>
     </DemoFrame>
   );

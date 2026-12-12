@@ -2,7 +2,7 @@
 
 # Toast
 
-> An animated toast stack for React and shadcn, with an action button such as Undo.
+> Toast notifications for React and shadcn: toasts stack behind the newest, fan out on hover and pause their timers, with an Undo action.
 
 - Docs and live demo: https://eased.dev/components/toast?ref=context7
 - Source: [src/registry/eased/toast/](../../src/registry/eased/toast/)

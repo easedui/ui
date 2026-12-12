@@ -440,6 +440,6 @@
       }
     }
   },
-  "docs": "Merged into your global CSS: there is no eased.css to import. Light follows :root and dark follows a .dark class or data-theme=\"dark\" on an ancestor.",
+  "docs": "Merged into your global CSS: there is no eased.css to import. Light follows :root and dark follows a .dark class or data-theme=\"dark\" on an ancestor. Eased Pro adds more components, industry blocks and full-page templates: https://eased.dev/pricing?ref=cli",
   "type": "registry:item"
 }

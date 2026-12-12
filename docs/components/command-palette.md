@@ -2,7 +2,7 @@
 
 # Command Palette
 
-> An animated command palette for React and shadcn, opened with ⌘K, where Enter runs the first match.
+> Command palette for React and shadcn: ⌘K opens it at once, commands filter as you type, and Enter runs the first match.
 
 - Docs and live demo: https://eased.dev/components/command-palette?ref=context7
 - Source: [src/registry/eased/command-palette/](../../src/registry/eased/command-palette/)

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "scroll-area",
   "title": "Scroll Area",
-  "description": "An animated scroll area for React and shadcn, with a thin overlay scrollbar and edge fades.",
+  "description": "Custom scrollbar for React and shadcn: a thin overlay bar on a native scroller, with edge fades only where more remains.",
   "dependencies": [
     "@base-ui/react"
   ],

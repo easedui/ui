@@ -2,7 +2,7 @@
 
 # Image Compare
 
-> An animated image compare slider for React and shadcn, with a divider you drag or move by keyboard.
+> Before and after image comparison slider for React and shadcn: drag the divider, flick it to 0, 50 or 100, or move it by keyboard.
 
 - Docs and live demo: https://eased.dev/components/image-compare?ref=context7
 - Source: [src/registry/eased/image-compare/](../../src/registry/eased/image-compare/)

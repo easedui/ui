@@ -2,7 +2,7 @@
 
 # Sheet
 
-> An animated sheet for React and shadcn, sliding in from an edge and becoming a bottom sheet on small screens.
+> Sheet and side drawer for React and shadcn on Base UI Drawer: swipe to dismiss, and side sheets become bottom sheets under 640px.
 
 - Docs and live demo: https://eased.dev/components/sheet?ref=context7
 - Source: [src/registry/eased/sheet/](../../src/registry/eased/sheet/)

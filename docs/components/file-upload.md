@@ -2,7 +2,7 @@
 
 # File Upload
 
-> An animated file upload for React and shadcn, with a dropzone, per-file progress and inline reasons for refused files.
+> Drag and drop file upload for React and shadcn: the dropzone wakes when files cross the page, with per-file progress and retry.
 
 - Docs and live demo: https://eased.dev/components/file-upload?ref=context7
 - Source: [src/registry/eased/file-upload/](../../src/registry/eased/file-upload/)

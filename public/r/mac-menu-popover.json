@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "mac-menu-popover",
   "title": "Mac menu popover",
-  "description": "An animated macOS menu bar popover for React and shadcn, for Tauri and Electron apps.",
+  "description": "macOS menu bar popover for React and shadcn, for Tauri and Electron apps: the panel grows from its arrow tip and reverses mid-flight.",
   "dependencies": [
     "@base-ui/react"
   ],

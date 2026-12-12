@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agency-latest",
+  "title": "Agency: Latest and careers",
+  "description": "News, writing and a role as a ruled list beside its heading, each row with a drawn cover of the story, then the open roles on the same columns.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://eased.dev/r/eased-tokens.json",
+    "https://eased.dev/r/eased-motion.json",
+    "https://eased.dev/r/agency-core.json",
+    "https://eased.dev/r/badge.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/eased/templates/agency/latest.tsx",
+      "content": "\"use client\";\n\nimport { Badge } from \"../../badge/badge\";\nimport { latest } from \"./content\";\nimport { NoteCover } from \"./covers\";\nimport { Arrow, Reveal, Section, useHref } from \"./kit\";\n\nconst DATE = new Intl.DateTimeFormat(\"en-GB\", { day: \"numeric\", month: \"short\", year: \"numeric\", timeZone: \"UTC\" });\n\n/**\n * The careers and latest strip, laid out as a studio's news list: the heading holds the first of\n * four columns while the notes (press, writing, a role) run down the other three, each a ruled\n * row with its drawn cover (a piece of the story it heads: the poster, the talk slide, the job\n * card, the report) beside the kind, date, title and a line, the whole row one link to its\n * journal or job post. The open roles follow as a ruled list on the same four columns, so the\n * covers, roles and arrows all start on one x (rule 103).\n */\nexport function Latest() {\n  const to = useHref();\n  return (\n    <Section id=\"latest\" label={latest.label} className=\"flex flex-col gap-group\">\n      <div className=\"grid gap-x-tiles gap-y-pad-lg lg:grid-cols-4\">\n        <Reveal className=\"lg:sticky lg:top-20 lg:self-start\">\n          <p className=\"max-w-2xl font-display text-display-3xl font-medium tracking-display text-balance text-text\">{latest.title}</p>\n        </Reveal>\n        <ol className=\"border-t border-line-subtle lg:col-span-3 lg:grid lg:grid-cols-subgrid\">\n          {latest.items.map((item, i) => (\n            <li key={item.title} className=\"lg:col-span-3 lg:grid lg:grid-cols-subgrid\">\n              <Reveal\n                index={i}\n                className=\"group relative grid grid-cols-[7rem_minmax(0,1fr)] items-start gap-x-pad-md border-b border-line-subtle py-pad-md sm:grid-cols-[12rem_minmax(0,1fr)] lg:col-span-3 lg:grid-cols-subgrid lg:gap-x-tiles\"\n              >\n                <div className=\"image-ring relative aspect-square overflow-hidden rounded-panel bg-surface-sunken text-text sm:aspect-[3/2]\">\n                  <NoteCover art={item.art} />\n                </div>\n                <div className=\"flex min-w-0 flex-col gap-1.5 sm:gap-in lg:col-span-2\">\n                  <p className=\"flex items-center gap-2 text-ui-sm text-text-muted\">\n                    <Badge tone={item.kind === \"Careers\" ? \"brand\" : \"neutral\"}>{item.kind}</Badge>\n                    <time dateTime={item.date} className=\"tabular-nums\">\n                      {DATE.format(new Date(`${item.date}T00:00:00Z`))}\n                    </time>\n                  </p>\n                  <h3 className=\"max-w-2xl text-ui-lg font-medium text-pretty text-text sm:text-display-xl\">\n                    <a\n                      href={to(item.href)}\n                      className=\"focus-ring rounded-control-xs transition-colors duration-(--eased-duration-fast) ease-standard group-hover-fine:text-text-secondary after:absolute after:inset-0\"\n                    >\n                      {item.title}\n                    </a>\n                  </h3>\n                  <p className=\"max-w-xl text-ui-md text-pretty text-text-secondary max-sm:hidden\">{item.line}</p>\n                </div>\n              </Reveal>\n            </li>\n          ))}\n        </ol>\n      </div>\n      {/* The news list's four columns, so the roles start on the covers' edge (rule 101). */}\n      <Reveal className=\"grid gap-x-tiles gap-y-in lg:grid-cols-4\">\n        <h3 id=\"roles\" className=\"scroll-mt-4 text-ui-md font-medium text-text\">\n          {latest.roles.title}\n        </h3>\n        <div className=\"flex flex-col gap-pad-base lg:col-span-3\">\n          <ul className=\"grid grid-cols-[minmax(0,1fr)_auto] border-t border-line-subtle sm:grid-cols-[minmax(0,1fr)_auto_auto]\">\n            {latest.roles.items.map((role) => (\n              <li key={role.title} className=\"group relative col-span-full grid grid-cols-subgrid items-center gap-x-pad-md border-b border-line-subtle py-pad-sm\">\n                <a\n                  href={to(`/careers/${role.slug}`)}\n                  className=\"focus-ring rounded-control-xs text-ui-md text-text after:absolute after:inset-0\"\n                >\n                  {role.title}\n                </a>\n                <span className=\"text-ui text-text-muted max-sm:hidden\">{role.place}</span>\n                <Arrow className=\"text-text-muted\" />\n              </li>\n            ))}\n          </ul>\n          <p className=\"text-ui text-text-secondary\">\n            Write to{\" \"}\n            <a href={latest.roles.link.href} className=\"focus-ring rounded-control-xs font-medium text-text underline decoration-line-strong underline-offset-4 hover-fine:decoration-text\">\n              {latest.roles.link.label}\n            </a>{\" \"}\n            with your work and a few lines about you.\n          </p>\n        </div>\n      </Reveal>\n    </Section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/eased/templates/agency/latest.tsx"
+    }
+  ],
+  "meta": {
+    "template": "agency",
+    "kind": "template-section",
+    "industries": [
+      "media"
+    ]
+  },
+  "type": "registry:block"
+}

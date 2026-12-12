@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "sheet",
   "title": "Sheet",
-  "description": "An animated sheet for React and shadcn, sliding in from an edge and becoming a bottom sheet on small screens.",
+  "description": "Sheet and side drawer for React and shadcn on Base UI Drawer: swipe to dismiss, and side sheets become bottom sheets under 640px.",
   "dependencies": [
     "@base-ui/react"
   ],

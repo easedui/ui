@@ -2,7 +2,7 @@
 
 # Breadcrumb
 
-> An animated breadcrumb for React and shadcn, folding middle crumbs into a menu when space runs out.
+> Animated breadcrumb for React and shadcn that folds the middle crumbs into a menu when the trail runs out of room.
 
 - Docs and live demo: https://eased.dev/components/breadcrumb?ref=context7
 - Source: [src/registry/eased/breadcrumb/](../../src/registry/eased/breadcrumb/)

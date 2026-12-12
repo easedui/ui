@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "area-chart-demo",
+  "title": "Area Chart demo",
+  "description": "Weekly signups against the previous period, with a headline that follows the crosshair and a range switch that morphs the area.",
+  "registryDependencies": [
+    "https://eased.dev/r/area-chart.json",
+    "https://eased.dev/r/eased-demo-frame.json",
+    "https://eased.dev/r/segmented.json",
+    "https://eased.dev/r/number-roll.json",
+    "https://eased.dev/r/text-swap.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/eased/area-chart/area-chart-demo.tsx",
+      "content": "\"use client\";\n\nimport { useMemo, useState } from \"react\";\nimport { DemoFrame } from \"../lib/demo-frame\";\nimport { NumberRoll } from \"../number-roll/number-roll\";\nimport { Segmented } from \"../segmented/segmented\";\nimport { TextSwap } from \"../text-swap/text-swap\";\nimport { AreaChart } from \"./area-chart\";\n\ntype Range = \"3m\" | \"6m\" | \"1y\";\nconst RANGES = [\n  { value: \"3m\", label: \"3M\" },\n  { value: \"6m\", label: \"6M\" },\n  { value: \"1y\", label: \"1Y\" },\n] as const;\nconst WEEKS: Record<Range, number> = { \"3m\": 13, \"6m\": 26, \"1y\": 52 };\n\n// Two years of seeded weekly signups: a slow climb, a holiday dip, a launch in late August\n// that is still settling, and noise. Each point is the Monday that starts its week.\nconst LAST_WEEK = new Date(2026, 9, 12);\nconst pad = (n: number) => String(n).padStart(2, \"0\");\nconst SIGNUPS = (() => {\n  let s = 7;\n  const rand = () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296;\n  return Array.from({ length: 104 }, (_, i) => {\n    const date = new Date(LAST_WEEK.getFullYear(), LAST_WEEK.getMonth(), LAST_WEEK.getDate() - (103 - i) * 7);\n    const holiday = date.getMonth() === 11 && date.getDate() > 18 ? 0.75 : 1;\n    const launch = i >= 96 ? 1 + 0.3 * Math.exp(-(i - 96) / 3.5) : 1;\n    const value = (880 + i * 7.5 + Math.sin(i / 6) * 60) * holiday * launch * (0.9 + rand() * 0.2);\n    return { week: `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`, value: Math.round(value) };\n  });\n})();\n\nconst count = new Intl.NumberFormat(\"en-US\");\nconst short = new Intl.DateTimeFormat(\"en-US\", { month: \"short\", day: \"numeric\" });\nconst long = new Intl.DateTimeFormat(\"en-US\", { month: \"short\", day: \"numeric\", year: \"numeric\" });\nconst parse = (k: string) => {\n  const [y, m, d] = k.split(\"-\").map(Number);\n  return new Date(y, m - 1, d);\n};\n\nexport function AreaChartDemo() {\n  const [range, setRange] = useState<Range>(\"3m\");\n  const n = WEEKS[range];\n  const data = useMemo(() => {\n    const now = SIGNUPS.slice(-n);\n    const before = SIGNUPS.slice(-2 * n, -n);\n    return now.map((d, i) => ({ week: d.week, signups: d.value, previous: before[i].value }));\n  }, [n]);\n  const total = data.reduce((sum, d) => sum + d.signups, 0);\n  const [active, setActive] = useState<number | null>(null);\n  const point = active !== null ? data[active] : null;\n\n  return (\n    <DemoFrame title=\"Signups\" actions={<Segmented aria-label=\"Range\" options={RANGES} value={range} onValueChange={setRange} />}>\n      <div className=\"flex min-h-0 flex-1 flex-col gap-4 p-4\">\n        <div className=\"flex flex-col gap-1\">\n          <p className=\"text-ui-sm text-text-muted\">\n            <TextSwap>{point ? `Week of ${long.format(parse(point.week))}` : `Last ${n} weeks`}</TextSwap>\n          </p>\n          <p className=\"text-ui-lg font-medium text-text tabular-nums\">\n            <NumberRoll value={point ? point.signups : total} locale=\"en-US\" />\n          </p>\n        </div>\n        <AreaChart\n          data={data}\n          xKey=\"week\"\n          series={{ key: \"signups\", label: \"This period\" }}\n          compare={{ key: \"previous\", label: \"Previous period\" }}\n          label={`Signups per week, last ${n} weeks, against the ${n} before`}\n          height={224}\n          format={(v) => count.format(v)}\n          formatX={(k) => short.format(parse(k))}\n          formatXDetail={(k) => `Week of ${long.format(parse(k))}`}\n          onActiveChange={(i) => setActive(i)}\n        />\n      </div>\n    </DemoFrame>\n  );\n}\n",
+      "type": "registry:example",
+      "target": "@components/eased/area-chart/area-chart-demo.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

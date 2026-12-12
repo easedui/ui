@@ -2,7 +2,7 @@
 
 # Context Menu
 
-> An animated context menu for React and shadcn, opened by right-click or long-press, with submenus.
+> Right-click context menu for React and shadcn on Base UI: it opens at the pointer, or on a 500ms long press on touch, with submenus.
 
 - Docs and live demo: https://eased.dev/components/context-menu?ref=context7
 - Source: [src/registry/eased/context-menu/](../../src/registry/eased/context-menu/)

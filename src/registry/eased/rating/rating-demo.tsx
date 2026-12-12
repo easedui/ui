@@ -45,8 +45,10 @@ export function RatingDemo() {
           <p id={labelId} className="text-ui font-medium text-text">
             Your rating
           </p>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <Rating aria-labelledby={labelId} size="lg" value={mine} onValueChange={setMine} onHoverChange={setHover} clearable />
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            {/* -my-2 takes back the large stars' 8px hit padding, so the label and the card's insets measure from the
+                stars; gap-y-2 keeps that hit area off the hint when it wraps. */}
+            <Rating aria-labelledby={labelId} size="lg" value={mine} onValueChange={setMine} onHoverChange={setHover} clearable className="-my-2" />
             <p className="text-ui-sm text-text-secondary" aria-hidden>
               <TextSwap>{word}</TextSwap>
             </p>

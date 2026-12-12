@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "prose-demo",
+  "title": "Prose demo",
+  "description": "Release notes that switch between chat and document density.",
+  "registryDependencies": [
+    "https://eased.dev/r/prose.json",
+    "https://eased.dev/r/eased-demo-frame.json",
+    "https://eased.dev/r/segmented.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/eased/prose/prose-demo.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { DemoFrame } from \"../lib/demo-frame\";\nimport { Segmented } from \"../segmented/segmented\";\nimport { Prose, type ProseDensity } from \"./prose\";\n\n/** One release note, read as a chat reply or as a document. */\nexport function ProseDemo() {\n  const [density, setDensity] = useState<ProseDensity>(\"chat\");\n  return (\n    <DemoFrame\n      title=\"Release notes\"\n      actions={\n        <Segmented<ProseDensity>\n          aria-label=\"Density\"\n          value={density}\n          onValueChange={setDensity}\n          options={[\n            { value: \"chat\", label: \"Chat\" },\n            { value: \"document\", label: \"Document\" },\n          ]}\n        />\n      }\n    >\n      <div className=\"min-h-0 flex-1 overflow-y-auto px-(--pad) py-4\">\n        <Prose density={density} as=\"article\">\n          <h2>Webhooks v2</h2>\n          <p>\n            Deliveries now retry with <strong>exponential backoff</strong> for up to 72 hours, and every attempt is\n            signed. Read the <a href=\"#signing\">signing guide</a> before you upgrade.\n          </p>\n          <h3>What changed</h3>\n          <ul>\n            <li>\n              Payloads carry an <code>idempotency_key</code>, so a retried event is safe to process twice.\n            </li>\n            <li>\n              Failed endpoints pause after 20 straight errors instead of 5.\n              <ul>\n                <li>Paused endpoints resume from the dashboard or the API.</li>\n              </ul>\n            </li>\n            <li>The legacy <code>X-Signature</code> header is deprecated.</li>\n          </ul>\n          <pre>\n            <code>{`curl -X POST https://api.acme.dev/v2/webhooks \\\\\n  -H \"Authorization: Bearer $ACME_KEY\" \\\\\n  -d url=https://example.com/hooks`}</code>\n          </pre>\n          <h3>Retry schedule</h3>\n          <table>\n            <thead>\n              <tr>\n                <th>Attempt</th>\n                <th>Delay</th>\n                <th>Cumulative</th>\n              </tr>\n            </thead>\n            <tbody>\n              <tr>\n                <td>1</td>\n                <td>30 s</td>\n                <td>30 s</td>\n              </tr>\n              <tr>\n                <td>2</td>\n                <td>5 min</td>\n                <td>5 min 30 s</td>\n              </tr>\n              <tr>\n                <td>3</td>\n                <td>1 h</td>\n                <td>1 h 5 min</td>\n              </tr>\n            </tbody>\n          </table>\n          <blockquote>\n            <p>Retries saved us from re-running a whole day of billing events after a 40-minute outage.</p>\n          </blockquote>\n          <hr />\n          <p>\n            Questions? Reply here or press <kbd>?</kbd> for shortcuts.\n          </p>\n        </Prose>\n      </div>\n    </DemoFrame>\n  );\n}\n",
+      "type": "registry:example",
+      "target": "@components/eased/prose/prose-demo.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

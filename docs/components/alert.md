@@ -2,7 +2,7 @@
 
 # Alert
 
-> An animated alert for React and shadcn, for context, success, warning and error messages.
+> Inline alert for React and shadcn for info, success, warning and error messages, with optional actions and a dismiss button.
 
 - Docs and live demo: https://eased.dev/components/alert?ref=context7
 - Source: [src/registry/eased/alert/](../../src/registry/eased/alert/)

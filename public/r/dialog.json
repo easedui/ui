@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "dialog",
   "title": "Dialog",
-  "description": "An animated dialog for React and shadcn, with alert dialogs and nested dialogs, built on Base UI.",
+  "description": "Modal dialog for React and shadcn, with confirm (alert) dialogs and nested dialogs, built on Base UI.",
   "dependencies": [
     "@base-ui/react"
   ],

@@ -2,7 +2,7 @@
 
 # Tree
 
-> An animated file tree for React and shadcn, with keyboard support that follows WAI-ARIA.
+> React file tree for shadcn: folders spring open, one selection glides between rows, and arrow keys and typeahead follow WAI-ARIA.
 
 - Docs and live demo: https://eased.dev/components/tree?ref=context7
 - Source: [src/registry/eased/tree/](../../src/registry/eased/tree/)

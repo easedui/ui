@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "waitlist",
+  "title": "Waitlist",
+  "description": "A coming-soon site for a product that isn't out yet: the ask over a week of vermilion bars with your place lifted, a count of people waiting, a form whose answer is your place rolling into view, a referral page, a press kit, privacy, terms and a 404.",
+  "registryDependencies": [
+    "https://eased.dev/r/eased-tokens.json",
+    "https://eased.dev/r/eased-motion.json",
+    "https://eased.dev/r/waitlist-header.json",
+    "https://eased.dev/r/waitlist-hero.json",
+    "https://eased.dev/r/waitlist-how.json",
+    "https://eased.dev/r/waitlist-questions.json",
+    "https://eased.dev/r/waitlist-thanks.json",
+    "https://eased.dev/r/waitlist-press.json",
+    "https://eased.dev/r/waitlist-footer.json",
+    "https://eased.dev/r/waitlist-legal.json",
+    "https://eased.dev/r/waitlist-not-found.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/eased/templates/waitlist/site.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { Footer } from \"./footer\";\nimport { Header, type Current } from \"./header\";\nimport { Hero } from \"./hero\";\nimport { How } from \"./how\";\nimport { Root } from \"./kit\";\nimport { Legal } from \"./legal\";\nimport { NotFound } from \"./not-found\";\nimport { PressKit } from \"./press\";\nimport { Questions } from \"./questions\";\nimport { Thanks } from \"./thanks\";\n\n/**\n * The waitlist template's pages, one export per route. Render `Waitlist` from app/page.tsx,\n * `WaitlistThanks` from app/thanks/page.tsx, `WaitlistPress` from app/press/page.tsx,\n * `WaitlistPrivacy` and `WaitlistTerms` from their pages, and `WaitlistNotFound` from\n * app/not-found.tsx. `base` is where the site is mounted, for links between its pages; leave\n * it out at the root of your app.\n */\ntype PageProps = { base?: string };\n\nexport function Waitlist({ base = \"\" }: PageProps) {\n  return (\n    <Page base={base} current=\"/\" overField>\n      <Hero />\n      <How />\n      <Questions />\n    </Page>\n  );\n}\n\nexport function WaitlistThanks({ base = \"\" }: PageProps) {\n  return (\n    <Page base={base} current=\"/thanks\" overField>\n      <Thanks />\n    </Page>\n  );\n}\n\nexport function WaitlistPress({ base = \"\" }: PageProps) {\n  return (\n    <Page base={base} current=\"/press\">\n      <PressKit />\n    </Page>\n  );\n}\n\nexport function WaitlistPrivacy({ base = \"\" }: PageProps) {\n  return (\n    <Page base={base}>\n      <Legal doc=\"privacy\" />\n    </Page>\n  );\n}\n\nexport function WaitlistTerms({ base = \"\" }: PageProps) {\n  return (\n    <Page base={base}>\n      <Legal doc=\"terms\" />\n    </Page>\n  );\n}\n\nexport function WaitlistNotFound({ base = \"\" }: PageProps) {\n  return (\n    <Page base={base}>\n      <NotFound />\n    </Page>\n  );\n}\n\n/** The token root, the top bar with the page's own path, and the footer, around a page's sections. */\nfunction Page({ base, current, overField = false, children }: { base: string; current?: Current; overField?: boolean; children: ReactNode }) {\n  return (\n    <Root base={base}>\n      <div className=\"relative flex flex-1 flex-col\">\n        <Header current={current} overField={overField} />\n        <main id=\"main\" className=\"flex-1\">\n          {children}\n        </main>\n      </div>\n      <Footer />\n    </Root>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/eased/templates/waitlist/site.tsx"
+    }
+  ],
+  "meta": {
+    "template": "waitlist",
+    "kind": "template",
+    "industries": [
+      "saas"
+    ]
+  },
+  "type": "registry:block"
+}

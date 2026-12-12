@@ -2,7 +2,7 @@
 
 # AI and MCP
 
-Your coding agent can search Eased, read a component's docs and source, and install it. Connect the Eased MCP server, or point your agent at `llms.txt` or any page's Markdown. To get started fast, see [Quickstart for agents](https://eased.dev/docs/agent-quickstart?ref=context7).
+Eased UI (eased.dev) has a hosted MCP server for Claude Code, Cursor, VS Code and Codex. Your agent can search components, read source and get install commands. Connect the Eased MCP server, or point your agent at `llms.txt` or any page's Markdown. To get started fast, see [Quickstart for agents](https://eased.dev/docs/agent-quickstart?ref=context7).
 
 ## Add the MCP server
 
@@ -13,6 +13,10 @@ The server is at `https://eased.dev/api/mcp`. It uses Streamable HTTP, keeps no 
 ```bash
 claude mcp add --transport http eased https://eased.dev/api/mcp
 ```
+
+Ask Claude Code to find the free Eased UI Button and show its install command. The direct command is `npx shadcn add https://eased.dev/r/button.json`. Check that the server hostname is `eased.dev` before supplying any token. Free items need none.
+
+With the default shadcn aliases, import the installed Button with `import { Button } from "@/components/eased/button/button"`. See the [installation guide](https://eased.dev/docs/installation?ref=context7) for a working page.
 
 ### Cursor
 
@@ -145,7 +149,7 @@ url = "https://eased.dev/api/mcp"
 bearer_token_env_var = "EASED_PRO_TOKEN"
 ```
 
-A missing, revoked or invalid token isn't an error. The server behaves as it does without one. Pro source through MCP opens with early access, the same as the Pro registry.
+A missing, revoked or invalid token isn't an error. The server behaves as it does without one.
 
 ## llms.txt
 
@@ -164,6 +168,10 @@ Add `.md` to any component or docs page URL:
 - `https://eased.dev/docs/installation.md`
 
 On docs pages, **Copy page** copies the Markdown so you can paste it into a chat. **View as Markdown** opens it. Both are in the **On this page** column.
+
+## Components for agent interfaces
+
+[React agent UI components](https://eased.dev/react-agent-ui-components?ref=context7) collects the pieces for building an agent's own interface: the composer, messages that render AI SDK `UIMessage`s, thinking states, and the Pro run, tool call and approval components.
 
 ## Rules for agents
 

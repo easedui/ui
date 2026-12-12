@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-demo",
+  "title": "Text demo",
+  "description": "An inbox: names, truncated subjects, two-line previews and tabular times.",
+  "registryDependencies": [
+    "https://eased.dev/r/text.json",
+    "https://eased.dev/r/eased-demo-frame.json",
+    "https://eased.dev/r/eased-layout.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/eased/text/text-demo.tsx",
+      "content": "import { DemoFrame } from \"../lib/demo-frame\";\nimport { rowGrid, rowGridRow } from \"../lib/layout\";\nimport { Text } from \"./text\";\n\nconst THREADS = [\n  {\n    from: \"Priya Raman\",\n    subject: \"Contract renewal: Northwind, 24 months\",\n    preview: \"Legal signed off on the indemnity clause. The only open item is the auto-renewal notice period, which they want at 60 days instead of 30.\",\n    time: \"9:41\",\n    unread: true,\n  },\n  {\n    from: \"Stripe\",\n    subject: \"Your payout of $18,420.55 is on the way\",\n    preview: \"Expected to arrive in your account ending 6021 on Tuesday, October 21.\",\n    time: \"8:02\",\n    unread: true,\n  },\n  {\n    from: \"Marcus Webb\",\n    subject: \"Re: Onboarding checklist for the design hires\",\n    preview: \"Added laptop provisioning and the Figma seat. Can you own the first-week buddy assignments?\",\n    time: \"Yesterday\",\n    unread: false,\n  },\n  {\n    from: \"Linear\",\n    subject: \"3 issues assigned to you in Platform\",\n    preview: \"ENG-2214 Rate limiter drops bursts · ENG-2219 Flaky webhook retries · ENG-2230 Audit log export\",\n    time: \"Mon\",\n    unread: false,\n  },\n];\n\n/** An inbox: names medium, subjects truncate, previews clamp to two lines, times tabular. */\nexport function TextDemo() {\n  return (\n    <DemoFrame title=\"Inbox\" meta=\"2 unread\">\n      <ul className={`${rowGrid} min-h-0 flex-1 content-start overflow-y-auto py-1 [--col:4.5rem]`}>\n        {THREADS.map((t) => (\n          <li key={t.subject} className={`${rowGridRow} items-start! gap-x-2.5 border-b border-line-subtle px-(--pad) py-3 last:border-0`}>\n            <span aria-hidden className=\"flex h-5 w-2 items-center\">\n              {t.unread && <span className=\"size-1.5 rounded-pill bg-brand\" />}\n            </span>\n            <div className=\"flex min-w-0 flex-col gap-0.5\">\n              <Text as=\"span\" weight=\"medium\" truncate>\n                {t.from}\n              </Text>\n              <Text as=\"span\" size=\"sm\" tone={t.unread ? \"default\" : \"secondary\"} truncate>\n                {t.subject}\n              </Text>\n              <Text size=\"sm\" tone=\"muted\" lineClamp={2}>\n                {t.preview}\n              </Text>\n            </div>\n            <span className=\"flex h-5 items-center justify-end\">\n              <Text as=\"span\" size=\"xs\" tone=\"muted\" tabular>\n                {t.time}\n              </Text>\n            </span>\n          </li>\n        ))}\n      </ul>\n    </DemoFrame>\n  );\n}\n",
+      "type": "registry:example",
+      "target": "@components/eased/text/text-demo.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

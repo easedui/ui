@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "popover",
   "title": "Popover",
-  "description": "An animated popover for React and shadcn, opening from its trigger, built on Base UI.",
+  "description": "Animated popover for React and shadcn that grows out of its trigger, moves focus inside and closes on Esc, built on Base UI.",
   "dependencies": [
     "@base-ui/react"
   ],

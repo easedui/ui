@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "tooltip",
   "title": "Tooltip",
-  "description": "An animated tooltip for React and shadcn, with an optional shortcut, never shown on touch.",
+  "description": "Animated tooltip for React and shadcn with an optional keyboard shortcut; after the first, neighbours open instantly.",
   "dependencies": [
     "@base-ui/react"
   ],

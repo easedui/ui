@@ -353,7 +353,7 @@ function DayFace({
           : "text-text-muted";
   return (
     <span
-      className={`relative flex size-9 items-center justify-center rounded-control-sm text-ui-sm tabular-nums [transition:color_150ms_var(--eased-ease-standard),background-color_150ms_var(--eased-ease-standard),box-shadow_var(--eased-duration-focus)_var(--eased-ease-standard)] group-focus-visible/day:z-10 group-focus-visible/day:shadow-[0_0_0_2px_var(--eased-bg),0_0_0_4px_var(--eased-ring)] ${tone} ${
+      className={`relative z-1 flex size-9 items-center justify-center rounded-control-sm text-ui-sm tabular-nums [transition:color_150ms_var(--eased-ease-standard),background-color_150ms_var(--eased-ease-standard),box-shadow_var(--eased-duration-focus)_var(--eased-ease-standard)] group-focus-visible/day:z-10 group-focus-visible/day:shadow-[0_0_0_2px_var(--eased-bg),0_0_0_4px_var(--eased-ring)] ${tone} ${
         !filled && !disabled ? "group-hover-fine/day:bg-surface-hover group-active/day:bg-surface-active" : ""
       }`}
     >

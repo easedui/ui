@@ -2,7 +2,7 @@
 
 # Thinking Bar
 
-> An animated thinking bar for React and shadcn, showing how long a reasoning model has been thinking.
+> AI reasoning indicator for React and shadcn: "Thinking 4s" counts up while the model reasons, then reads "Thought for 12s" and folds away.
 
 - Docs and live demo: https://eased.dev/components/thinking-bar?ref=context7
 - Source: [src/registry/eased/thinking-bar/](../../src/registry/eased/thinking-bar/)
@@ -23,44 +23,114 @@ npx shadcn add https://eased.dev/r/thinking-bar.json
 
 Import paths below assume the default `@/components` alias in `components.json`.
 
-The line above a reasoning model's answer: "Thinking 4s" while it works, "Thought for 12s" when it's done, with the reasoning folded inside.
+The line above a reasoning model's answer: "Thinking 4s" while it works, "Thought for 12s" when it's done, with the reasoning folded inside. A disclosure on Base UI's Collapsible when it has reasoning to show.
 
-```tsx
+## When to use
+
+- Above an assistant reply from a reasoning model, to show that it is thinking and for how long.
+- Keeping the model's reasoning one click away without pushing the answer down the page.
+- At the top of an agent trace or console, with `variant="row"`.
+
+## When not to use
+
+- A status line for work that is not reasoning (searching, uploading): use [Shimmer Text](https://eased.dev/components/shimmer-text?ref=context7) on its own.
+- General show-and-hide sections of a page: use an [Accordion](https://eased.dev/components/accordion?ref=context7).
+
+## Usage
+
+```tsx reply-reasoning.tsx
 import { ThinkingBar } from "@/components/eased/thinking-bar/thinking-bar";
 
-<ThinkingBar status={isReasoning ? "thinking" : "done"} lines={["Reading your plan", "Comparing plans"]}>
-  {reasoningText}
-</ThinkingBar>
-
-// A message loaded from history shows its real duration.
-<ThinkingBar status="done" startedAt={msg.reasoningStartedAt} endedAt={msg.reasoningEndedAt}>{msg.reasoning}</ThinkingBar>
+export function ReplyReasoning({ reasoning, isReasoning }: { reasoning: string; isReasoning: boolean }) {
+  return (
+    <ThinkingBar status={isReasoning ? "thinking" : "done"} lines={["Reading your plan", "Comparing plans"]}>
+      {reasoning}
+    </ThinkingBar>
+  );
+}
 ```
 
-With the AI SDK, `status` is `"thinking"` while the message's last part is a streaming `reasoning` part.
+With AI SDK, `status` is `"thinking"` while the message's last part is a streaming `reasoning` part.
 
-## Props
+## Examples
 
-| Prop | Type | Default | |
+### From history
+
+A message loaded later shows its real duration when you pass both times.
+
+```tsx
+<ThinkingBar status="done" startedAt={msg.reasoningStartedAt} endedAt={msg.reasoningEndedAt}>
+  {msg.reasoning}
+</ThinkingBar>
+```
+
+### A plain line
+
+Without children there is nothing to open: the bar is a line with no chevron.
+
+```tsx
+<ThinkingBar status={status} icon={<AgentOrb size="sm" label={false} />} />
+```
+
+### In a console
+
+`row` is a full-width 13px row with the chevron on the trailing edge, for a trace that stacks it over a rail of steps.
+
+```tsx
+<ThinkingBar status={status} variant="row" autoClose={false}>
+  {reasoning}
+</ThinkingBar>
+```
+
+## API reference
+
+### ThinkingBar
+
+| Prop | Type | Default | Description |
 |---|---|---|---|
-| `status` | `"thinking" \| "done"` | | |
+| `status` | `"thinking" \| "done"` | | `thinking` shimmers and counts; `done` settles to "Thought for 12s". |
 | `startedAt` / `endedAt` | `number \| Date` | | Omit `startedAt` to count from when `status` turns `thinking`. |
 | `label` | `string` | `"Thinking"` | |
-| `lines` | `string[]` | | Status lines to rotate through after `label` (2–4s each by length; holds on the last). |
+| `lines` | `string[]` | | Status lines to rotate through after `label`, each held 2 to 4s by length; it holds on the last. |
 | `doneLabel` | `string` | `"Thought for"` | Under one second it reads "Thought for a moment". |
-| `icon` | `ReactNode` | | Before the label, e.g. `<AgentOrb size="sm" label={false} />`. |
+| `icon` | `ReactNode` | | Before the label, e.g. an Agent Orb. |
 | `children` | `ReactNode` | | The reasoning. With it the bar is a disclosure; without it, a plain line. |
-| `open` / `defaultOpen` / `onOpenChange` | | | Controlled or uncontrolled. `onOpenChange` also reports the automatic changes. |
+| `open` / `defaultOpen` | `boolean` | open while thinking when `autoOpen` | Controlled or uncontrolled. |
+| `onOpenChange` | `(open: boolean) => void` | | Called for every change, the automatic ones included. |
 | `autoOpen` | `boolean` | `true` | Open while thinking. |
 | `autoClose` | `number \| false` | `1000` | Close this many ms after `done`. Both automatic behaviours stop once the reader toggles it, and come back on the next thinking run. |
-| `variant` | `"inline" \| "row"` | `"inline"` | `inline` is the 14px muted line at the top of a reply. `row` is a full-width 13px row with the chevron on the trailing edge, matching Agent Run's header, for a console that stacks it over a rail. |
-| `className` | `string` | | |
+| `variant` | `"inline" \| "row"` | `"inline"` | `inline` is a 14px muted line at the top of a reply; `row` is a full-width 13px row. |
+| `className` | `string` | `""` | |
 
-Base UI Collapsible supplies the button, `aria-expanded` and `aria-controls`. The rolling digits are hidden from assistive tech; the button's name is "Thinking…" or "Thought for 12 seconds", and a polite status announces the result once.
+The duration reads `12s`, `1m 5s` or `1h 2m`.
 
-**Motion signature:** the label shimmers while a seconds counter rolls beside it; on completion "Thinking" swaps to "Thought for" and the counter, the same element, glides along the springing width to read "Thought for 12s", while the reasoning folds away on Auto Height and the chevron turns on the same smooth spring.
+## Keyboard
 
-## Reduced motion
+| Key | Action |
+|---|---|
+| `Tab` | Moves focus to the bar, when it has reasoning to show. |
+| `Enter` / `Space` | Opens or closes the reasoning. |
 
-This component's README does not describe its reduced-motion branch. The rule every animated Eased component follows, from the [motion docs](https://eased.dev/docs/motion?ref=context7#reduced-motion):
+## Accessibility
 
-> Every animated component has a reduced branch. When the visitor's system asks for reduced motion, movement becomes a 100ms opacity fade (`reducedFade`) or nothing, and looping animations stop.
+- Base UI's Collapsible makes the bar a button with `aria-expanded` and `aria-controls`.
+- The rolling digits are hidden from assistive tech; the button's name is "Thinking…" or "Thought for 12 seconds".
+- A polite status region announces the result once, when thinking ends.
+- The bar sets `aria-busy` while thinking.
+
+## Motion
+
+The label shimmers while a seconds counter rolls beside it. Status lines swap in as they rotate. On completion "Thinking" swaps to "Thought for", and the counter, the same element, glides along the springing width to read "Thought for 12s". The reasoning opens and folds away with Auto Height on the smooth spring, and the chevron turns on the same spring. Reduced motion: no shimmer, labels cross-fade in 100ms, the digits change without rolling, and the panel and chevron change at once.
+
+## Notes for AI
+
+Drive `status` from the reasoning stream and pass the reasoning text as children; leave `open` uncontrolled so it opens while thinking and folds a second after the answer starts. Pass `startedAt` and `endedAt` for stored messages so the duration is real rather than counted from mount.
+
+Do not add your own timer, chevron, live region or collapse animation; all are built in. Do not reset `open` yourself after the reader has toggled it: the component stops its automatic behaviour until the next thinking run on purpose.
+
+## Related
+
+- [Shimmer Text](https://eased.dev/components/shimmer-text?ref=context7): the shimmering label it uses while thinking.
+- [Agent Orb](https://eased.dev/components/agent-orb?ref=context7): a small orb that fits in its `icon` slot.
+- [Message](https://eased.dev/components/message?ref=context7): the reply it sits above.
+- [Accordion](https://eased.dev/components/accordion?ref=context7): sections people open in place.

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "button",
   "title": "Button",
-  "description": "An animated button for React and shadcn, with a loading state that keeps its width.",
+  "description": "Animated button for React and shadcn: labels swap while the width springs, and the loading spinner keeps its width.",
   "dependencies": [
     "@base-ui/react",
     "motion"

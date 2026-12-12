@@ -2,7 +2,7 @@
 
 # Number Field
 
-> An animated number field for React and shadcn, with steppers that speed up while held.
+> Number input for React and shadcn on Base UI: steppers speed up the longer you hold them, and each step rolls the digits.
 
 - Docs and live demo: https://eased.dev/components/number-field?ref=context7
 - Source: [src/registry/eased/number-field/](../../src/registry/eased/number-field/)

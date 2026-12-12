@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "combobox",
   "title": "Combobox",
-  "description": "An animated combobox for React and shadcn, with filtering, a clear button and multi-select chips.",
+  "description": "Searchable select (combobox) for React and shadcn, with filtering, a clear button and multi-select chips, on Base UI.",
   "dependencies": [
     "@base-ui/react",
     "motion"

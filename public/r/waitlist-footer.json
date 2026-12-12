@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "waitlist-footer",
+  "title": "Waitlist: Footer",
+  "description": "The mark and its line, the pages and the addresses, over the legal line.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://eased.dev/r/eased-tokens.json",
+    "https://eased.dev/r/eased-motion.json",
+    "https://eased.dev/r/waitlist-core.json",
+    "https://eased.dev/r/template-core.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/eased/templates/waitlist/footer.tsx",
+      "content": "import { BaseLink } from \"../_shared/base\";\nimport { Footer as SharedFooter } from \"../_shared/footer\";\nimport { brand, footer, nav } from \"./content\";\nimport { COLUMN, Wordmark } from \"./kit\";\n\n/** The footer: the mark and its line, the pages and the addresses, over the legal line. */\nexport function Footer() {\n  return (\n    <div className=\"border-t border-line-subtle\">\n      <SharedFooter\n        {...footer}\n        brand={\n          <div className=\"flex flex-col gap-2\">\n            <BaseLink href=\"/\" aria-label={nav.home} className=\"focus-ring -ms-1 self-start rounded-control-xs px-1 text-ui-md text-text\">\n              <Wordmark />\n            </BaseLink>\n            <p className=\"text-ui text-text-secondary\">{brand.line}</p>\n          </div>\n        }\n        className={`${COLUMN} pt-group pb-pad-lg`}\n        columnsClassName=\"max-[359px]:grid-cols-1 sm:grid-cols-2\"\n        linkClassName=\"inline-flex min-h-11 items-center sm:min-h-8\"\n      />\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/eased/templates/waitlist/footer.tsx"
+    }
+  ],
+  "meta": {
+    "template": "waitlist",
+    "kind": "template-section",
+    "industries": [
+      "saas"
+    ]
+  },
+  "type": "registry:block"
+}

@@ -2,7 +2,7 @@
 
 # OTP Field
 
-> An animated one-time code field for React and shadcn, with autofill and paste across every cell.
+> OTP input for React and shadcn on Base UI: SMS autofill, password managers and a pasted code fill every cell at once.
 
 - Docs and live demo: https://eased.dev/components/otp-field?ref=context7
 - Source: [src/registry/eased/otp-field/](../../src/registry/eased/otp-field/)

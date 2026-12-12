@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "number-field",
   "title": "Number Field",
-  "description": "An animated number field for React and shadcn, with steppers that speed up while held.",
+  "description": "Number input for React and shadcn on Base UI: steppers speed up the longer you hold them, and each step rolls the digits.",
   "dependencies": [
     "@base-ui/react",
     "motion"

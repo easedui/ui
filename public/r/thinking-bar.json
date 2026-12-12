@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "thinking-bar",
   "title": "Thinking Bar",
-  "description": "An animated thinking bar for React and shadcn, showing how long a reasoning model has been thinking.",
+  "description": "AI reasoning indicator for React and shadcn: \"Thinking 4s\" counts up while the model reasons, then reads \"Thought for 12s\" and folds away.",
   "dependencies": [
     "motion",
     "@base-ui/react"

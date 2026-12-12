@@ -2,7 +2,7 @@
 
 # Mac HUD
 
-> An animated macOS volume and brightness HUD for React and shadcn, as the classic square or the macOS 26 pill.
+> macOS volume and brightness HUD for React and shadcn, square or macOS 26 pill, updating in place and holding 1.1s after each change.
 
 - Docs and live demo: https://eased.dev/components/mac-hud?ref=context7
 - Source: [src/registry/eased/mac-hud/](../../src/registry/eased/mac-hud/)

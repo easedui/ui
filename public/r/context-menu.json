@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "context-menu",
   "title": "Context Menu",
-  "description": "An animated context menu for React and shadcn, opened by right-click or long-press, with submenus.",
+  "description": "Right-click context menu for React and shadcn on Base UI: it opens at the pointer, or on a 500ms long press on touch, with submenus.",
   "dependencies": [
     "@base-ui/react"
   ],

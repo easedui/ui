@@ -127,8 +127,8 @@ export function Tab({ children, icon, render, nativeButton, className = "", ...p
         const content = (
           <>
             {state.active && <Indicator className={t.indicator[orientation]} />}
-            {icon && <span className="relative flex size-4 shrink-0 items-center justify-center [&_svg]:size-4">{icon}</span>}
-            <span className="relative">{children}</span>
+            {icon && <span className="relative z-1 flex size-4 shrink-0 items-center justify-center [&_svg]:size-4">{icon}</span>}
+            <span className="relative z-1">{children}</span>
           </>
         );
         return render ? (

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "code-block",
   "title": "Code Block",
-  "description": "An animated code block for React and shadcn, with Shiki highlighting, a copy button and collapsible long blocks.",
+  "description": "Code block for React and shadcn with Shiki syntax highlighting, a copy button, line highlights and long blocks that collapse under a blur.",
   "dependencies": [
     "motion",
     "shiki"

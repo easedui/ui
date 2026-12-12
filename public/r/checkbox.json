@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "checkbox",
   "title": "Checkbox",
-  "description": "An animated checkbox for React and shadcn, with an indeterminate state for parent checkboxes.",
+  "description": "Animated checkbox for React and shadcn: the check draws itself and morphs into a dash for indeterminate parent checkboxes.",
   "dependencies": [
     "@base-ui/react",
     "motion"

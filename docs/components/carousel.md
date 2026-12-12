@@ -2,7 +2,7 @@
 
 # Carousel
 
-> An animated carousel for React and shadcn, with scroll snapping, mouse drag and arrow keys.
+> Carousel for React and shadcn on native scroll snapping, with mouse drag, arrow keys and a dot that stretches between pages.
 
 - Docs and live demo: https://eased.dev/components/carousel?ref=context7
 - Source: [src/registry/eased/carousel/](../../src/registry/eased/carousel/)

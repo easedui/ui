@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "otp-field",
   "title": "OTP Field",
-  "description": "An animated one-time code field for React and shadcn, with autofill and paste across every cell.",
+  "description": "OTP input for React and shadcn on Base UI: SMS autofill, password managers and a pasted code fill every cell at once.",
   "dependencies": [
     "@base-ui/react",
     "motion"

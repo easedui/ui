@@ -2,7 +2,7 @@
 
 # Dialog
 
-> An animated dialog for React and shadcn, with alert dialogs and nested dialogs, built on Base UI.
+> Modal dialog for React and shadcn, with confirm (alert) dialogs and nested dialogs, built on Base UI.
 
 - Docs and live demo: https://eased.dev/components/dialog?ref=context7
 - Source: [src/registry/eased/dialog/](../../src/registry/eased/dialog/)

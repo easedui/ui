@@ -255,7 +255,8 @@ export function Pagination({
           {slots.map((slot, i) => (
             <li key={i} className="flex">
               {slot === "ellipsis" ? (
-                <span aria-hidden className={`inline-flex items-center justify-center text-text-muted select-none ${s.item}`}>
+                // Above the gliding chip, which crosses this slot when the window shifts beneath it.
+                <span aria-hidden className={`relative z-1 inline-flex items-center justify-center text-text-muted select-none ${s.item}`}>
                   …
                 </span>
               ) : (
@@ -269,7 +270,7 @@ export function Pagination({
                     <>
                       {slot === page && <Indicator className="inset-0 rounded-[inherit] bg-surface-active" />}
                       {/* The slot's number slides over when the window shifts beneath the chip. */}
-                      <span className="relative grid overflow-hidden">
+                      <span className="relative z-1 grid overflow-hidden">
                         <AnimatePresence initial={false} mode="popLayout">
                           <motion.span
                             key={slot}

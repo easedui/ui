@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "slider",
   "title": "Slider",
-  "description": "An animated slider for React and shadcn, single or range, with a live value readout.",
+  "description": "Range slider for React and shadcn, single or two-thumb, with a value readout whose digits roll as it steps.",
   "dependencies": [
     "@base-ui/react",
     "motion"
@@ -20,7 +20,7 @@
     }
   ],
   "meta": {
-    "details": "A Base UI slider, single or range. The thumb swells while held, and the readout's digits roll when the value steps, then follow the finger exactly while dragging.",
+    "details": "A Base UI slider, single or range, whose thumb swells while held and whose readout's digits roll when the value steps. While dragging, the readout follows the finger exactly.",
     "industries": [
       "saas",
       "finance",

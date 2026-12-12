@@ -2,7 +2,7 @@
 
 # Skeleton
 
-> An animated skeleton for React and shadcn, where every placeholder on the page shares one shimmer.
+> Skeleton loader for React and shadcn: every placeholder on the page shares one shimmer, and the real content fades in in place.
 
 - Docs and live demo: https://eased.dev/components/skeleton?ref=context7
 - Source: [src/registry/eased/skeleton/](../../src/registry/eased/skeleton/)
@@ -23,27 +23,103 @@ npx shadcn add https://eased.dev/r/skeleton.json
 
 Import paths below assume the default `@/components` alias in `components.json`.
 
-Loading placeholders with one page-wide shimmer that hand off to the real content in place.
+Loading placeholders with one page-wide shimmer, which hand off to the real content in place when it arrives.
 
-```tsx
-import { Skeleton, SkeletonText } from "@/components/eased/skeleton/skeleton";
+## When to use
 
-<Skeleton loading={!user} className="size-8 rounded-pill"><Avatar name={user?.name ?? "Maya Okafor"} /></Skeleton>
-<Skeleton loading={!user} text><p>{user?.name ?? "Maya Okafor"}</p></Skeleton>
-<Skeleton className="h-24 w-full rounded-panel" />          {/* a plain block */}
-<SkeletonText lines={3} />
+- Content loading into a layout you already know: a profile header, a list of rows, a card's text.
+- Wrapping the real component while its data loads, so the placeholder is exactly its size and nothing shifts at the handoff.
+- Several placeholders on one screen, which should shimmer as one band rather than each on its own beat.
+
+## When not to use
+
+- A wait with no layout to stand in for, or an action in progress: use a [Spinner](https://eased.dev/components/spinner?ref=context7).
+- A task with measurable progress: use [Progress](https://eased.dev/components/progress?ref=context7).
+
+## Usage
+
+Wrap the real content and pass `loading`. While data is missing, render stand-in text of a typical length so the placeholder takes its size.
+
+```tsx profile-header.tsx
+import { Avatar } from "@/components/eased/avatar/avatar";
+import { Skeleton } from "@/components/eased/skeleton/skeleton";
+
+export function ProfileHeader({ user }: { user?: { name: string; role: string; photo: string } }) {
+  return (
+    <div className="flex items-center gap-3">
+      <Skeleton loading={!user} className="rounded-pill">
+        <Avatar name={user?.name ?? "Maya Okafor"} src={user?.photo} />
+      </Skeleton>
+      <div className="flex flex-col">
+        <Skeleton loading={!user} text>
+          <p className="text-ui font-medium">{user?.name ?? "Maya Okafor"}</p>
+        </Skeleton>
+        <Skeleton loading={!user} text>
+          <p className="text-ui-sm text-text-muted">{user?.role ?? "Product designer"}</p>
+        </Skeleton>
+      </div>
+    </div>
+  );
+}
 ```
 
-## Props
+## Examples
 
-`Skeleton`: `loading` (default `true`), `children` (the real content, laid out invisibly while loading so nothing shifts at the handoff; pass stand-in text of typical length while data is missing), `text` (cover the middle 60% of each line box so it reads as text), `block` (lay out as a block instead of inline), `className` (size and radius; default `rounded-control-xs`).
+### Plain blocks
 
-`SkeletonText`: `lines` (default 3, the last one shorter), `loading`, `className`.
+Without children a skeleton is a block; size and round it with classes.
 
-**Limits of the shared sweep:** the band is painted in viewport space with `background-attachment: fixed`. iOS Safari ignores `fixed`, so there each skeleton sweeps its own box (still on the shared beat). Inside an ancestor that keeps a `transform` or `will-change` (an entrance animation that never resets), the background becomes relative to that element; end entrances with `transitionEnd: { transform: "none" }`. The loop does not pause off-screen: skeletons are short-lived, and under reduced motion it stops.
+```tsx
+<Skeleton className="h-24 w-full rounded-panel" />
+```
 
-**Motion signature:** every skeleton paints the same viewport-space highlight and shares one animation phase, so a single band sweeps across the whole page instead of each block flashing on its own beat; when loading ends the shimmer fades out as the content fades in from a 4px blur in the same box. Reduced motion: a still tint and an opacity handoff.
+### Paragraph
 
-## Props
+`SkeletonText` draws lines sized for 13–14px text, the last one shorter.
 
-Unknown: this component's README has no props table yet. The installed source is the reference.
+```tsx
+<SkeletonText lines={4} loading={!summary} />
+```
+
+## API reference
+
+### Skeleton
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `loading` | `boolean` | `true` | While true the shimmer shows; set it false to hand off to `children`. |
+| `children` | `ReactNode` | | The real content, laid out invisibly and inert while loading. Without children the skeleton is a plain block. |
+| `text` | `boolean` | `false` | Cover the middle 60% of each line box, so it reads as a line of text. |
+| `block` | `boolean` | `false` | Lay the wrapper out as a block instead of inline, for cards and rows. |
+| `className` | `string` | | Size and radius classes. Default radius `rounded-control-xs`; pass `rounded-pill` for avatars. |
+
+### SkeletonText
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `lines` | `number` | `3` | Number of lines; the last one is shorter. |
+| `loading` | `boolean` | `true` | |
+| `className` | `string` | `""` | |
+
+## Accessibility
+
+- A skeleton wrapping content sets `aria-busy` while loading, and the stand-in content is `inert`, so it cannot be focused, clicked or read until it arrives.
+- The shimmer itself is hidden from assistive tech. Announce the loaded state yourself if it matters, for example in a live region.
+
+## Motion
+
+Every skeleton paints the same viewport-space highlight and every shimmer is pinned to the same start time, so a single band sweeps across the whole page every 2s instead of each block flashing on its own beat. When loading ends the shimmer fades out as the content fades in from a 4px blur in the same box. Reduced motion: a still tint, and an opacity handoff in 100ms.
+
+The shared sweep has limits. The band is painted with `background-attachment: fixed`, which iOS Safari ignores, so there each skeleton sweeps its own box (still on the shared beat). Inside an ancestor that keeps a `transform` or `will-change` (an entrance animation that never resets), the background becomes relative to that element; end entrances with `transitionEnd: { transform: "none" }`. The loop does not pause off-screen: skeletons are short-lived.
+
+## Notes for AI
+
+Prefer wrapping the real component in Skeleton over drawing separate placeholder shapes: pass stand-in content of a typical length while data is missing (`user?.name ?? "Maya Okafor"`), and the placeholder will match the loaded layout exactly. Use `text` for text, a `rounded-*` class for avatars and media, and `block` when the wrapper should fill its row.
+
+Do not swap between a skeleton tree and the loaded tree with a conditional: keep the same Skeleton mounted and flip `loading`, so the handoff animates in place. Do not add your own shimmer or pulse.
+
+## Related
+
+- [Spinner](https://eased.dev/components/spinner?ref=context7): a wait with no layout to stand in for.
+- [Progress](https://eased.dev/components/progress?ref=context7): a task with measurable progress.
+- [Avatar](https://eased.dev/components/avatar?ref=context7): a picture to wrap while the person loads.

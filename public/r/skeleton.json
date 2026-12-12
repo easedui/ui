@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "skeleton",
   "title": "Skeleton",
-  "description": "An animated skeleton for React and shadcn, where every placeholder on the page shares one shimmer.",
+  "description": "Skeleton loader for React and shadcn: every placeholder on the page shares one shimmer, and the real content fades in in place.",
   "dependencies": [
     "motion"
   ],
@@ -19,7 +19,7 @@
     }
   ],
   "meta": {
-    "details": "Loading placeholders with one page-wide shimmer: every skeleton shares a viewport-space highlight and one phase, so a single band sweeps across all of them. Wrap the real content and it hands off in place, fading in from a soft blur."
+    "details": "Loading placeholders with one page-wide shimmer: every skeleton shares a highlight and a phase, so a single band sweeps across them all. Wrap the real content and it hands off in place, fading in from a soft blur."
   },
   "docs": "Import Skeleton and SkeletonText from components/eased/skeleton/skeleton. The Eased tokens were merged into your global CSS; nothing to import. Dark mode follows .dark or data-theme=\"dark\".",
   "type": "registry:ui"

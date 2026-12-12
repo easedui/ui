@@ -2,7 +2,7 @@
 
 import { Progress as BaseProgress } from "@base-ui/react/progress";
 import { AnimatePresence, motion, useInView } from "motion/react";
-import { useRef, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { NumberRoll } from "../_primitives/number-roll/number-roll";
 import { enter, exit, instant, reducedFade, smooth, useSafeReducedMotion } from "../lib/motion";
 
@@ -56,6 +56,10 @@ export function Progress({
   const clamped = known ? Math.min(max, Math.max(min, value)) : min;
   const fraction = max > min ? (clamped - min) / (max - min) : 0;
   const complete = known && clamped === max;
+  // While indeterminate the hidden bar holds its last value, so it neither rewinds as it fades
+  // out nor refills from empty when a value returns.
+  const [held, setHeld] = useState(fraction);
+  if (known && fraction !== held) setHeld(fraction);
 
   return (
     <BaseProgress.Root
@@ -105,7 +109,7 @@ export function Progress({
             complete && successOnComplete ? "bg-success" : "bg-brand"
           }`}
           initial={false}
-          animate={{ x: `${(fraction - 1) * 100}%`, opacity: known ? 1 : 0 }}
+          animate={{ x: `${(held - 1) * 100}%`, opacity: known ? 1 : 0 }}
           transition={reduced ? instant : { ...smooth, opacity: known ? enter : exit }}
         />
         {/* Indeterminate: a 40% segment that accelerates in and decelerates out, then repeats. */}

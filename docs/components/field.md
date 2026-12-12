@@ -2,7 +2,7 @@
 
 # Field
 
-> An animated form field for React and shadcn, with a label, a control and one line for help or errors.
+> Form field for React and shadcn: a label, a control and one message line where help text and errors swap in place.
 
 - Docs and live demo: https://eased.dev/components/field?ref=context7
 - Source: [src/registry/eased/field/](../../src/registry/eased/field/)
@@ -23,33 +23,99 @@ npx shadcn add https://eased.dev/r/field.json
 
 Import paths below assume the default `@/components` alias in `components.json`.
 
-Label, control and one message line, on Base UI's Field.
+A label, one control and one message line on Base UI's Field, which wires the ids, `aria-describedby` and validation between them.
 
-```tsx
+## When to use
+
+- Any labelled form control that can carry help text or an error: an email address, a password, a verification code.
+- Forms validated on the client with `validate`, by the browser (`required`, `type="email"`), or by the server through Base UI's `<Form errors>`.
+- Wrapping Eased's text controls ([Input](https://eased.dev/components/input?ref=context7), [Textarea](https://eased.dev/components/textarea?ref=context7), [OTP Field](https://eased.dev/components/otp-field?ref=context7)) so their invalid border and shake follow the field.
+
+## When not to use
+
+- A control that names itself, such as a [Checkbox](https://eased.dev/components/checkbox?ref=context7) or [Switch](https://eased.dev/components/switch?ref=context7) with its own label: they do not need the extra label line.
+- A search box in a toolbar with no visible label: give the control an `aria-label` instead.
+
+## Usage
+
+```tsx sign-up.tsx
 import { Form } from "@base-ui/react/form";
 import { Field } from "@/components/eased/field/field";
 import { Input } from "@/components/eased/input/input";
 
-<Form errors={serverErrors} onFormSubmit={submit}>
-  <Field name="email" label="Work email" description="We’ll send a sign-in link." validate={checkEmail}>
-    <Input type="email" />
-  </Field>
-</Form>
+const checkEmail = (value: unknown) =>
+  /@(gmail|yahoo|hotmail)\./i.test(String(value)) ? "Use your work email, not a personal one." : null;
+
+export function SignUp({ serverErrors, submit }) {
+  return (
+    <Form errors={serverErrors} onFormSubmit={submit}>
+      <Field name="email" label="Work email" description="We’ll send a sign-in link." validate={checkEmail}>
+        <Input type="email" autoComplete="email" />
+      </Field>
+    </Form>
+  );
+}
 ```
 
-| Prop | Type | Default | |
+## Examples
+
+### An error you control
+
+Pass `error` when the message comes from somewhere else, such as a form library or a server reply. Setting it marks the field invalid; clear it when the person edits.
+
+```tsx
+<Field label="Workspace URL" error={taken ? "That URL is already in use." : undefined}>
+  <Input value={slug} onChange={(e) => setSlug(e.target.value)} />
+</Field>
+```
+
+### Validate on blur
+
+Base UI validates on submit by default, then again on every change. Set `validationMode` to check earlier.
+
+```tsx
+<Field name="password" label="Password" description="At least 8 characters." validationMode="onBlur" validate={checkPassword}>
+  <Input type="password" autoComplete="new-password" />
+</Field>
+```
+
+## API reference
+
+### Field
+
+| Prop | Type | Default | Description |
 |---|---|---|---|
-| `label` | `ReactNode` | | Tied to the control for you. |
-| `description` | `ReactNode` | | Helper text; the error takes its place while invalid. |
-| `error` | `ReactNode` | | An error you control. Setting it marks the field invalid. |
-| `children` | `ReactNode` | | One control: Input, Textarea, Search Field or any Base UI control. |
+| `label` | `ReactNode` | | The visible label, tied to the control for you. |
+| `description` | `ReactNode` | | Helper text under the control. While the field is invalid the error takes its place. |
+| `error` | `ReactNode` | | An error you control. Setting it marks the field invalid. Leave it out to show the message from `validate`, `<Form errors>` or the browser. |
+| `invalid` | `boolean` | | Marks the field invalid; overrides the state `error` sets. |
+| `children` | `ReactNode` | | One control: Input, Textarea, OTP Field or any Base UI control. |
 
-Plus every Base UI `Field.Root` prop: `name`, `validate`, `validationMode`, `invalid`, `disabled` … Also exports `FieldRoot`, `FieldLabel` and `FieldMessage` for custom layouts.
+Every other Base UI `Field.Root` prop passes through: `name`, `validate`, `validationMode`, `validationDebounceTime`, `disabled`, `dirty`, `touched`, `actionsRef`, `className`, `render`.
 
-**Motion signature:** the description and the error share one line and swap with y + blur while the line's height springs; inside Base UI's Form, submitting moves focus to the first invalid field, which shakes once.
+### FieldRoot, FieldLabel and FieldMessage
 
-## Reduced motion
+The parts `Field` is made of, exported for custom layouts. `FieldRoot` is Base UI's `Field.Root` with a 6px rhythm between its parts. `FieldLabel` is `Field.Label`. `FieldMessage` takes `description`, `error` and `className`, and must sit inside a `FieldRoot`.
 
-This component's README does not describe its reduced-motion branch. The rule every animated Eased component follows, from the [motion docs](https://eased.dev/docs/motion?ref=context7#reduced-motion):
+## Accessibility
 
-> Every animated component has a reduced branch. When the visitor's system asks for reduced motion, movement becomes a 100ms opacity fade (`reducedFade`) or nothing, and looping animations stop.
+- Base UI ties the label to the control and points `aria-describedby` at the description and error.
+- The message line sits in a polite live region, so a new error is announced without moving focus.
+- Inside Base UI's `<Form>`, submitting with errors moves focus to the first invalid control.
+- Errors carry an icon and the danger colour as well as the shake, so motion is never the only signal.
+
+## Motion
+
+The description and the error share one line and swap in place: the outgoing line lifts 3px and blurs out in 100ms, the incoming one rises from 4px below on the snappy spring while its blur and opacity clear over 200ms. When the line count changes, or an error opens the line from nothing, its height springs on the smooth spring; in that last case it waits 80ms so the control's 6px shake lands first. A new message replaces an old one the same way. Reduced motion swaps by opacity alone in 100ms and snaps the height.
+
+## Notes for AI
+
+Wrap every labelled text control in a Field and pass `label` and `description` here rather than on the control. Use `validate` or Base UI's `<Form errors>` for messages, and `error` only when the message comes from outside Base UI.
+
+Do not render your own error paragraph, `aria-describedby` or `aria-live` region, and do not add a second label: the Field already wires them. Keep one control per Field.
+
+## Related
+
+- [Input](https://eased.dev/components/input?ref=context7): the text control it usually wraps.
+- [Textarea](https://eased.dev/components/textarea?ref=context7): for longer text.
+- [Label](https://eased.dev/components/label?ref=context7): a standalone label when you do not need the message line.

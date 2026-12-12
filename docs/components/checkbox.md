@@ -2,7 +2,7 @@
 
 # Checkbox
 
-> An animated checkbox for React and shadcn, with an indeterminate state for parent checkboxes.
+> Animated checkbox for React and shadcn: the check draws itself and morphs into a dash for indeterminate parent checkboxes.
 
 - Docs and live demo: https://eased.dev/components/checkbox?ref=context7
 - Source: [src/registry/eased/checkbox/](../../src/registry/eased/checkbox/)

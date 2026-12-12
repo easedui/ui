@@ -8,7 +8,7 @@ Eased components are shadcn registry items. The shadcn CLI copies each component
 
 - **React 19** and a framework that the shadcn CLI supports, such as Next.js, Vite, React Router or Astro.
 - **Tailwind CSS v4.** Eased uses `@theme inline`, `@utility` and `@custom-variant`, which need v4.
-- **A `components.json`.** If your project doesn't have one, run `npx shadcn init`.
+- **A `components.json`.** If your project doesn't have one, run `npx shadcn init`. If your text turns serif afterwards, see [Troubleshooting](#troubleshooting).
 
 You don't need to install npm dependencies by hand. Each component brings its own, usually `motion` and `@base-ui/react`.
 
@@ -89,15 +89,14 @@ npx shadcn add @eased-pro/<name>
 
 The CLI fills in the token from your environment, so it never goes into git. You can keep up to 10 active tokens, so create one per machine or CI job, and revoke any token at any time.
 
-Pro source opens with early access. Until then, the registry accepts a valid token but answers that Pro source isn't open yet.
-
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
 | Classes such as `bg-surface` have no effect | The stylesheet didn't merge. Check that your global CSS imports Tailwind v4 (`@import "tailwindcss"`), then run the install again. The CLI merges into the CSS file named in `components.json`. |
+| Text turns serif (Times) after `npx shadcn init` | The init writes `--font-sans: var(--font-sans);` into your global CSS, which points at itself, so the browser falls back to its default serif. Point it at the font variable your layout defines, for example `--font-sans: var(--font-geist-sans);` in a create-next-app project. |
 | Components render light inside a dark app | Dark follows `.dark` or `data-theme="dark"` on an ancestor. Make sure your theme switcher sets one of them. |
 | `401` from `/r/pro` | The token is missing, mistyped or revoked. Check `EASED_PRO_TOKEN` and the `Authorization` header in `components.json`. |
-| `403` from `/r/pro` | The token is valid, but its account has no Pro, or Pro access isn't open yet. |
+| `403` from `/r/pro` | The token is valid, but its account has no Pro. A teammate's seat ends if the buyer removes them or the purchase is refunded. |
 | `429` from `/r/pro` | You sent more than 120 requests in a minute with one token. Wait a minute, then try again. |
 | Animations don't play | Reduced motion is on in your OS. Every Eased component honours it and replaces movement with a short fade. |

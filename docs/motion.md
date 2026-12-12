@@ -4,6 +4,18 @@
 
 Every Eased component moves with the same small vocabulary: three springs, four curves and five durations. Each one exists twice, as a CSS variable in the stylesheet and as a Motion object in `components/eased/lib/motion.ts`. Both are sampled from the same physics, so a CSS transition and a Motion animation with the same name feel identical.
 
+To see these values at work, [Motion React components](https://eased.dev/motion-react-components?ref=context7) shows the components where the motion is the point, running live.
+
+## Check reduced motion on a real control
+
+Try each example once with normal motion. Turn on Reduce Motion in the operating system, reload the example and repeat the same action. These are expected behaviours for the free components.
+
+| Example | Action | With reduced motion |
+|---|---|---|
+| [Tabs](https://eased.dev/components/tabs?ref=context7) | Focus a tab and press the arrow keys. Check the focus ring and selected panel. | The indicator jumps to the selected tab. Panels cross-fade without sliding. |
+| [Number Roll](https://eased.dev/components/number-roll?ref=context7) | Change the value across a digit boundary such as 99 to 100. | Digits change immediately without rolling or sliding. |
+| [Thinking Bar](https://eased.dev/components/thinking-bar?ref=context7) | Start a response and let it finish. | The timer updates without a roll. Labels fade, shimmer stops and the panel changes immediately. |
+
 ## Springs
 
 | Spring | Motion | CSS | Use it for |

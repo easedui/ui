@@ -1,0 +1,44 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nonprofit",
+  "title": "Nonprofit",
+  "description": "A site for a small charity: a donation hero where the amount you drag rolls into the families it reaches while drawn jars fill, the appeal along the top bar on every page, the chain from gift to glass, where the money goes, projects on a drawn map, stories, ways to give, supporters, a donate flow to Continue to payment, project pages, an impact report, get involved, about, contact, privacy, terms and a 404.",
+  "registryDependencies": [
+    "https://eased.dev/r/eased-tokens.json",
+    "https://eased.dev/r/eased-motion.json",
+    "https://eased.dev/r/nonprofit-header.json",
+    "https://eased.dev/r/nonprofit-hero.json",
+    "https://eased.dev/r/nonprofit-chain.json",
+    "https://eased.dev/r/nonprofit-spend.json",
+    "https://eased.dev/r/nonprofit-projects.json",
+    "https://eased.dev/r/nonprofit-stories.json",
+    "https://eased.dev/r/nonprofit-ways.json",
+    "https://eased.dev/r/nonprofit-proof.json",
+    "https://eased.dev/r/nonprofit-close.json",
+    "https://eased.dev/r/nonprofit-footer.json",
+    "https://eased.dev/r/nonprofit-donate.json",
+    "https://eased.dev/r/nonprofit-projects-page.json",
+    "https://eased.dev/r/nonprofit-impact.json",
+    "https://eased.dev/r/nonprofit-involved.json",
+    "https://eased.dev/r/nonprofit-about.json",
+    "https://eased.dev/r/nonprofit-contact.json",
+    "https://eased.dev/r/nonprofit-legal.json",
+    "https://eased.dev/r/nonprofit-not-found.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/eased/templates/nonprofit/site.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { About } from \"./about\";\nimport { Chain } from \"./chain\";\nimport { Close } from \"./close\";\nimport { Contact } from \"./contact\";\nimport { Donate } from \"./donate\";\nimport { Footer } from \"./footer\";\nimport { Header } from \"./header\";\nimport { Hero } from \"./hero\";\nimport { Impact } from \"./impact\";\nimport { Involved } from \"./involved\";\nimport { Root } from \"./kit\";\nimport { Legal } from \"./legal\";\nimport { NotFound } from \"./not-found\";\nimport { ProjectsBand } from \"./projects\";\nimport { ProjectPage, ProjectsIndex } from \"./projects-page\";\nimport { Proof } from \"./proof\";\nimport { Spend } from \"./spend\";\nimport { Stories } from \"./stories\";\nimport { Ways } from \"./ways\";\n\n/**\n * The nonprofit template's pages, one export per route. Render `Nonprofit` from app/page.tsx,\n * `NonprofitDonate` from app/donate/page.tsx, `NonprofitProjects` and `NonprofitProject` (with\n * the `slug` from app/projects/[slug]/page.tsx), `NonprofitImpact`, `NonprofitGetInvolved`,\n * `NonprofitAbout`, `NonprofitContact`, `NonprofitPrivacy` and `NonprofitTerms` from their\n * pages, and `NonprofitNotFound` from app/not-found.tsx. `base` is where the site is mounted,\n * for links between its pages; leave it out at the root of your app.\n */\ntype PageProps = { base?: string };\n\nexport function Nonprofit({ base = \"\" }: PageProps) {\n  return (\n    <Page base={base} current=\"/\">\n      <Hero />\n      <Chain />\n      <Spend className=\"border-t border-line-subtle\" />\n      <ProjectsBand />\n      <Stories />\n      <Ways />\n      <Proof />\n      <Close />\n    </Page>\n  );\n}\n\nexport function NonprofitDonate({ base = \"\" }: PageProps) {\n  return (\n    <Page base={base} current=\"/donate\">\n      <Donate />\n    </Page>\n  );\n}\n\nexport function NonprofitProjects({ base = \"\" }: PageProps) {\n  return (\n    <Page base={base} current=\"/projects\">\n      <ProjectsIndex />\n      <Close />\n    </Page>\n  );\n}\n\nexport function NonprofitProject({ base = \"\", slug = \"\" }: PageProps & { slug?: string }) {\n  return (\n    <Page base={base} current={`/projects/${slug}`}>\n      <ProjectPage slug={slug} />\n      <Close />\n    </Page>\n  );\n}\n\nexport function NonprofitImpact({ base = \"\" }: PageProps) {\n  return (\n    <Page base={base} current=\"/impact\">\n      <Impact />\n      <Close />\n    </Page>\n  );\n}\n\nexport function NonprofitGetInvolved({ base = \"\" }: PageProps) {\n  return (\n    <Page base={base} current=\"/get-involved\">\n      <Involved />\n    </Page>\n  );\n}\n\nexport function NonprofitAbout({ base = \"\" }: PageProps) {\n  return (\n    <Page base={base} current=\"/about\">\n      <About />\n      <Close />\n    </Page>\n  );\n}\n\nexport function NonprofitContact({ base = \"\" }: PageProps) {\n  return (\n    <Page base={base} current=\"/contact\">\n      <Contact />\n    </Page>\n  );\n}\n\nexport function NonprofitPrivacy({ base = \"\" }: PageProps) {\n  return (\n    <Page base={base} current=\"/privacy\">\n      <Legal doc=\"privacy\" />\n    </Page>\n  );\n}\n\nexport function NonprofitTerms({ base = \"\" }: PageProps) {\n  return (\n    <Page base={base} current=\"/terms\">\n      <Legal doc=\"terms\" />\n    </Page>\n  );\n}\n\nexport function NonprofitNotFound({ base = \"\" }: PageProps) {\n  return (\n    <Page base={base}>\n      <NotFound />\n    </Page>\n  );\n}\n\n/** The token root, the top bar with the page's own path, and the footer, around a page's sections. */\nfunction Page({ base, current, children }: { base: string; current?: string; children: ReactNode }) {\n  return (\n    <Root base={base}>\n      <Header current={current} />\n      <main id=\"main\" className=\"flex-1\">\n        {children}\n      </main>\n      <Footer />\n    </Root>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/eased/templates/nonprofit/site.tsx"
+    }
+  ],
+  "meta": {
+    "template": "nonprofit",
+    "kind": "template",
+    "industries": [
+      "health"
+    ]
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "heading-demo",
+  "title": "Heading demo",
+  "description": "A type scale from 48 to 16px, each size with its own weight and tracking.",
+  "registryDependencies": [
+    "https://eased.dev/r/heading.json",
+    "https://eased.dev/r/eased-demo-frame.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/eased/heading/heading-demo.tsx",
+      "content": "import { DemoFrame } from \"../lib/demo-frame\";\nimport { Heading, type HeadingSize } from \"./heading\";\n\nconst SCALE: { size: HeadingSize; px: number; text: string }[] = [\n  { size: \"5xl\", px: 48, text: \"Ship faster\" },\n  { size: \"4xl\", px: 36, text: \"Quarterly review\" },\n  { size: \"3xl\", px: 30, text: \"Revenue by region\" },\n  { size: \"2xl\", px: 24, text: \"Billing and invoices\" },\n  { size: \"xl\", px: 20, text: \"Payment methods\" },\n  { size: \"lg\", px: 18, text: \"Visa ending 4242\" },\n  { size: \"md\", px: 16, text: \"Billing contact\" },\n];\n\n/** The heading scale: each size brings its own weight, tracking and leading. */\nexport function HeadingDemo() {\n  return (\n    <DemoFrame title=\"Type scale\" meta=\"Geist\">\n      <ol className=\"grid min-h-0 flex-1 grid-cols-[2.5rem_minmax(0,1fr)] content-center-safe items-baseline gap-x-3 gap-y-3 overflow-y-auto px-(--pad) py-4\">\n        {SCALE.map(({ size, px, text }) => (\n          <li key={size} className=\"col-span-full grid grid-cols-subgrid items-baseline\">\n            <span className=\"font-mono text-ui-xs text-text-muted tabular-nums slashed-zero\">{px}</span>\n            <Heading level={3} size={size} className=\"truncate\">\n              {text}\n            </Heading>\n          </li>\n        ))}\n      </ol>\n    </DemoFrame>\n  );\n}\n",
+      "type": "registry:example",
+      "target": "@components/eased/heading/heading-demo.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

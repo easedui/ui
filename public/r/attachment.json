@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "attachment",
   "title": "Attachment Chip",
-  "description": "An animated attachment chip for React and shadcn, with image thumbnails, upload progress and retry.",
+  "description": "File attachment chip for React and shadcn: image thumbnails sharpen as they load, a ring tracks the upload, and failures offer Retry.",
   "dependencies": [
     "motion"
   ],

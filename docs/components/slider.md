@@ -2,7 +2,7 @@
 
 # Slider
 
-> An animated slider for React and shadcn, single or range, with a live value readout.
+> Range slider for React and shadcn, single or two-thumb, with a value readout whose digits roll as it steps.
 
 - Docs and live demo: https://eased.dev/components/slider?ref=context7
 - Source: [src/registry/eased/slider/](../../src/registry/eased/slider/)
